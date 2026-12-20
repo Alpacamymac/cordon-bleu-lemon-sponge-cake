@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍋</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Serif+TC:wght@500;700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@500;700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -44,7 +44,7 @@
       background-image:
         radial-gradient(circle at 18% 15%, rgba(233, 196, 76, 0.14) 0%, transparent 45%),
         radial-gradient(circle at 82% 85%, rgba(166, 90, 46, 0.14) 0%, transparent 48%);
-      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-family: 'Nunito', 'Noto Sans TC', 'Heiti TC', 'Microsoft JhengHei', 'Arial Unicode MS', sans-serif;
       color: var(--ink);
       user-select: none;
     }
@@ -697,21 +697,79 @@
 
     /* ===== Print / PDF Support ===== */
     @media print {
-      html, body { overflow: visible; background: white; height: auto; }
-      #nav-bar, #overview-modal, #lightbox, #progress-line { display: none !important; }
-      #viewport { position: static; padding: 0; display: block; }
-      #deck-stage { width: 1280px; height: auto; transform: none !important; box-shadow: none; overflow: visible; border-radius: 0; }
+      @page {
+        size: 13.3333in 7.5in;
+        margin: 0;
+      }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        transition: none !important;
+        animation: none !important;
+      }
+      html, body {
+        width: 1280px !important;
+        height: auto !important;
+        overflow: visible !important;
+        background: #f9f4e8 !important;
+        background-image: none !important;
+        font-family: "Heiti TC", "Noto Sans TC", "Microsoft JhengHei", "Arial Unicode MS" !important;
+      }
+      body, p, div, span, li, a, button, strong {
+        font-family: "Heiti TC", "Noto Sans TC", "Microsoft JhengHei", "Arial Unicode MS";
+      }
+      .font-serif-tc, h1, h2, h3, .slide-title, .cover-title {
+        font-family: "Songti TC", "PMingLiU", "Heiti TC", "Microsoft JhengHei", serif !important;
+      }
+      .font-french, .slide-subtitle, .cover-french {
+        font-family: Georgia, "Times New Roman", "Songti TC", serif !important;
+      }
+      code {
+        font-family: Menlo, Consolas, "Heiti TC", "Noto Sans TC", "Microsoft JhengHei", monospace !important;
+      }
+      #nav-bar, #overview-modal, #lightbox, #progress-line {
+        display: none !important;
+      }
+      #viewport {
+        position: static !important;
+        inset: auto !important;
+        padding: 0 !important;
+        display: block !important;
+        width: 1280px !important;
+      }
+      #deck-stage {
+        position: static !important;
+        width: 1280px !important;
+        height: auto !important;
+        transform: none !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+      }
       .slide {
         position: relative !important;
+        inset: auto !important;
         opacity: 1 !important;
+        visibility: visible !important;
         transform: none !important;
         pointer-events: auto !important;
-        width: 1280px;
-        height: 720px;
-        page-break-after: always;
-        break-after: page;
+        width: 1280px !important;
+        height: 720px !important;
+        overflow: hidden !important;
+        background-color: #f9f4e8 !important;
+        background-image:
+          radial-gradient(circle at 10% 12%, rgba(233, 196, 76, 0.17) 0%, transparent 44%),
+          radial-gradient(circle at 90% 88%, rgba(166, 90, 46, 0.10) 0%, transparent 44%) !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
       }
-      @page { size: 1280px 720px; margin: 0; }
+      .slide:last-of-type {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
     }
   </style>
 </head>
@@ -762,15 +820,15 @@
 
           <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;">
             <a class="btn-gold" href="https://alpacamymac.github.io/cordon-bleu-lemon-sponge-cake/" target="_blank" rel="noopener">
-              <span>🎮</span>
+              <span>✦</span>
               <span>GitHub Pages 線上遊玩</span>
             </a>
             <a class="btn-youtube-slot linked js-youtube-link-1" href="https://youtu.be/FvC0-wbeE0o?si=dKunDQHFtijvCsDI" target="_blank" rel="noopener">
-              <span>▶</span>
+              <span>&#9656;</span>
               <span class="js-youtube-label-1">YouTube 展示影片 ①</span>
             </a>
             <a class="btn-youtube-slot linked js-youtube-link-2" href="https://youtu.be/hpF5Udsle-w?si=_ZbQ7ysSxxeSU2Ey" target="_blank" rel="noopener">
-              <span>▶</span>
+              <span>&#9656;</span>
               <span class="js-youtube-label-2">YouTube 展示影片 ②</span>
             </a>
           </div>
@@ -809,8 +867,8 @@
           <!-- Left 7 cols: Antigravity Model & Capabilities -->
           <div class="col-7" style="display:flex;flex-direction:column;gap:14px;">
             <div class="storybook-card" style="padding:18px 22px;display:flex;gap:16px;align-items:flex-start;">
-              <div class="wax-seal" style="width:48px;height:48px;border-radius:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:22px;">
-                🧠
+              <div class="wax-seal" style="width:48px;height:48px;border-radius:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;letter-spacing:.03em;">
+                AI
               </div>
               <div>
                 <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
@@ -826,8 +884,8 @@
             </div>
 
             <div class="storybook-card" style="padding:18px 22px;display:flex;gap:16px;align-items:flex-start;">
-              <div class="wax-seal" style="width:48px;height:48px;border-radius:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:22px;">
-                🎨
+              <div class="wax-seal" style="width:48px;height:48px;border-radius:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;letter-spacing:.03em;">
+                ART
               </div>
               <div>
                 <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
@@ -923,7 +981,7 @@
           <!-- Left: Why / Problem -->
           <div class="storybook-card" style="padding:22px 24px;display:flex;flex-direction:column;gap:14px;">
             <div style="display:flex;align-items:center;gap:10px;">
-              <span style="font-size:22px;">🔍</span>
+              <span style="font-size:16px;font-weight:900;color:var(--caramel);">◆</span>
               <h3 class="font-serif-tc" style="font-size:20px;font-weight:900;color:var(--caramel-dark);">烘焙新手常見的三大痛點</h3>
             </div>
 
@@ -952,14 +1010,14 @@
           <!-- Right: Goals -->
           <div class="storybook-card" style="padding:22px 24px;display:flex;flex-direction:column;gap:14px;border-color:#c4921c;">
             <div style="display:flex;align-items:center;gap:10px;">
-              <span style="font-size:22px;">🎯</span>
+              <span style="font-size:16px;font-weight:900;color:var(--navy);">✦</span>
               <h3 class="font-serif-tc" style="font-size:20px;font-weight:900;color:var(--navy);">本專案達成的三大核心目標</h3>
             </div>
 
             <div style="background:#eef3fa;border-left:4px solid var(--navy);border-radius:8px 12px 12px 8px;padding:13px 15px;">
               <div style="font-weight:800;color:var(--navy);font-size:14.5px;margin-bottom:3px;">✦ 設計「不劇透」的份量換算陷阱機制</div>
               <p style="font-size:13px;line-height:1.58;color:#2c3a52;">
-                開局展示法式藍帶標準 <strong>10 人份</strong>食譜並由玩家自選目標人數（1 / 2 / 5 / 10 人份）；若忘記換算照抄原克數，出爐即觸發隱藏搞笑「<strong>吃成豬豬 🐷</strong>」結局！
+                開局展示法式藍帶標準 <strong>10 人份</strong>食譜並由玩家自選目標人數（1 / 2 / 5 / 10 人份）；若忘記換算照抄原克數，出爐即觸發隱藏搞笑「<strong>吃成豬豬</strong>」結局！
               </p>
             </div>
 
@@ -982,15 +1040,15 @@
         <!-- Bottom Engineering Goal Bar -->
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
           <div style="background:var(--navy);color:var(--parchment-50);border-radius:12px;padding:11px 16px;display:flex;align-items:center;gap:10px;border:1px solid rgba(233,196,76,0.35);">
-            <span style="font-size:18px;">⚡</span>
+            <span style="font-size:15px;color:var(--lemon);">✦</span>
             <div style="font-size:12.5px;"><strong style="color:var(--lemon-soft);">純前端零後端部署</strong>：開網頁即玩，GitHub Pages 自動化發布</div>
           </div>
           <div style="background:var(--navy);color:var(--parchment-50);border-radius:12px;padding:11px 16px;display:flex;align-items:center;gap:10px;border:1px solid rgba(233,196,76,0.35);">
-            <span style="font-size:18px;">🔊</span>
+            <span style="font-size:15px;color:var(--lemon);">✦</span>
             <div style="font-size:12.5px;"><strong style="color:var(--lemon-soft);">原生 Web Audio 音效</strong>：免外部音檔依賴，完整靜音容錯</div>
           </div>
           <div style="background:var(--navy);color:var(--parchment-50);border-radius:12px;padding:11px 16px;display:flex;align-items:center;gap:10px;border:1px solid rgba(233,196,76,0.35);">
-            <span style="font-size:18px;">🎓</span>
+            <span style="font-size:15px;color:var(--lemon);">✦</span>
             <div style="font-size:12.5px;"><strong style="color:var(--lemon-soft);">內建期末 Demo 輔助</strong>：一鍵填入正確值、一鍵切換 6 結局</div>
           </div>
         </div>
@@ -1017,18 +1075,18 @@
             <div class="prompt-card" style="flex:1;justify-content:space-between;">
               <div>
                 <div class="prompt-head">
-                  <span class="prompt-role">💬 關鍵引導 Prompt #1：建立專案憲法</span>
+                  <span class="prompt-role">▸ 關鍵引導 Prompt #1：建立專案憲法</span>
                   <span class="prompt-badge">AGENTS.md</span>
                 </div>
                 <div class="bubble-user" style="margin-top:10px;">
-                  <div class="bubble-label" style="color:var(--caramel-dark);">👤 開發者引導指令</div>
+                  <div class="bubble-label" style="color:var(--caramel-dark);">◆ 開發者引導指令</div>
                   <div>
                     「先不要直接寫零散程式碼，請先幫我整理一份完整的 <strong>AGENTS.md</strong> 規格書：鎖定 <strong>單一狀態機（4 階段）</strong>、
                     定義 <strong>10 人份 7 項原料基準與容許誤差</strong>、訂出 <strong>6 種結局的觸發條件與優先順序</strong>，並規定資料與 UI 必須分離、全介面使用繁體中文。」
                   </div>
                 </div>
                 <div class="bubble-ai" style="margin-top:10px;">
-                  <div class="bubble-label" style="color:var(--navy);">🤖 Antigravity 回應與落地</div>
+                  <div class="bubble-label" style="color:var(--navy);">✦ Antigravity 回應與落地</div>
                   <div>
                     產出 11 個章節的 <code style="background:#dde6f3;padding:1px 5px;border-radius:4px;">AGENTS.md</code> 與分步開發計畫
                     （<code style="background:#dde6f3;padding:1px 5px;border-radius:4px;">2026-11-16 Plan</code>），包含目錄規範、介面契約與交付前自檢表，確保後續多次擴充與 UI 改版都不破壞遊戲邏輯。
@@ -1037,7 +1095,7 @@
               </div>
 
               <div style="background:#faf4e6;border:1px solid #e3d3b1;border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.55;color:#4a3c24;">
-                <strong>💡 為什麼這一步最關鍵？</strong><br />
+                <strong>★ 為什麼這一步最關鍵？</strong><br />
                 在 AI 協作專案中，先確立<strong>狀態機資料結構與規則邊界</strong>，能大幅降低 AI 遺忘需求、覆蓋既有功能或產生型別衝突的風險。
               </div>
             </div>
@@ -1099,9 +1157,9 @@
               <img src="./screenshots/02-stage2-weighing.webp" alt="Stage 2 電子秤測重畫面" class="shot-img" style="max-height:430px;object-fit:cover;object-position:top;" />
             </div>
             <div style="display:flex;gap:10px;font-size:12px;color:var(--ink-muted);justify-content:center;">
-              <span>⚖️ 支援 <strong>-1g / +0.1g / +1g / +10g</strong> 微調砝碼</span>
+              <span>✦ 支援 <strong>-1g / +0.1g / +1g / +10g</strong> 微調砝碼</span>
               <span>·</span>
-              <span>🌾 麵粉額外考驗 <strong>低筋 / 中筋 / 高筋</strong> 選擇</span>
+              <span>✦ 麵粉額外考驗 <strong>低筋 / 中筋 / 高筋</strong> 選擇</span>
             </div>
           </div>
 
@@ -1109,36 +1167,36 @@
           <div class="col-5" style="display:flex;flex-direction:column;gap:13px;">
             <div class="prompt-card">
               <div class="prompt-head">
-                <span class="prompt-role">💬 調整 Prompt #2：保留驚喜不劇透</span>
+                <span class="prompt-role">▸ 調整 Prompt #2：保留驚喜不劇透</span>
                 <span class="prompt-badge">玩法調整</span>
               </div>
               <div class="bubble-user">
-                <div class="bubble-label" style="color:var(--caramel-dark);">👤 開發者調整指示</div>
+                <div class="bubble-label" style="color:var(--caramel-dark);">◆ 開發者調整指示</div>
                 <div>
                   「Stage 1 跟電子秤畫面<strong>千萬不要直接提示換算後的克數或警告玩家要除以 10</strong>！要讓玩家自然看 10 人份食譜去秤重，沒換算才會在結局意外觸發豬豬彩蛋！」
                 </div>
               </div>
               <div class="bubble-ai">
-                <div class="bubble-label" style="color:var(--navy);">🤖 Antigravity 實作調整</div>
+                <div class="bubble-label" style="color:var(--navy);">✦ Antigravity 實作調整</div>
                 <div>
-                  將「開局無劇透原則」寫入驗收規範，並在 <code style="background:#dde6f3;padding:1px 4px;border-radius:4px;">evaluateEnding.ts</code> 設為最高優先級判定（選 &lt;10 人份且 ≥3 項主料落於 10 人份 ±20% 即觸發 🐷）。
+                  將「開局無劇透原則」寫入驗收規範，並在 <code style="background:#dde6f3;padding:1px 4px;border-radius:4px;">evaluateEnding.ts</code> 設為最高優先級判定（選 &lt;10 人份且 ≥3 項主料落於 10 人份 ±20% 即觸發豬豬結局）。
                 </div>
               </div>
             </div>
 
             <div class="prompt-card">
               <div class="prompt-head">
-                <span class="prompt-role">💬 調整 Prompt #3：期末報告 Demo 選單</span>
+                <span class="prompt-role">▸ 調整 Prompt #3：期末報告 Demo 選單</span>
                 <span class="prompt-badge">展示優化</span>
               </div>
               <div class="bubble-user">
-                <div class="bubble-label" style="color:var(--caramel-dark);">👤 開發者引導指令</div>
+                <div class="bubble-label" style="color:var(--caramel-dark);">◆ 開發者引導指令</div>
                 <div>
                   「為了方便課堂發表，請在頂部導覽列常駐<strong>Demo 輔助選單</strong>：一鍵幫我填入目前人數的精準換算克數，也能一鍵跳轉預覽全部 6 種結局。」
                 </div>
               </div>
               <div class="bubble-ai">
-                <div class="bubble-label" style="color:var(--navy);">🤖 Antigravity 實作調整</div>
+                <div class="bubble-label" style="color:var(--navy);">✦ Antigravity 實作調整</div>
                 <div>
                   於 <code style="background:#dde6f3;padding:1px 4px;border-radius:4px;">TopNavbar.tsx</code> 加入下拉快速選單，並撰寫 <code style="background:#dde6f3;padding:1px 4px;border-radius:4px;">getMockEvaluationForEnding()</code> 同步產出對應科學診斷報告。
                 </div>
@@ -1187,17 +1245,17 @@
           <div class="col-6" style="display:flex;flex-direction:column;gap:13px;">
             <div class="prompt-card">
               <div class="prompt-head">
-                <span class="prompt-role">💬 引導 Prompt #4：複合失誤權重評判</span>
+                <span class="prompt-role">▸ 引導 Prompt #4：複合失誤權重評判</span>
                 <span class="prompt-badge">evaluateEnding.ts</span>
               </div>
               <div class="bubble-user">
-                <div class="bubble-label" style="color:var(--caramel-dark);">👤 開發者引導指令</div>
+                <div class="bubble-label" style="color:var(--caramel-dark);">◆ 開發者引導指令</div>
                 <div>
                   「玩家可能同時犯多個錯（例如糖放太多又沒抹平烤盤）。請設計<strong>嚴重度加權分數（severityScore）</strong>決定最顯著的主結局，同時在下方的診斷報告裡<strong>保留每一個步驟的成功與失誤科學解析</strong>。」
                 </div>
               </div>
               <div class="bubble-ai">
-                <div class="bubble-label" style="color:var(--navy);">🤖 Antigravity 邏輯設計</div>
+                <div class="bubble-label" style="color:var(--navy);">✦ Antigravity 邏輯設計</div>
                 <div>
                   實作 450+ 行科學評判引擎，覆蓋 7 項原料精度、麵粉筋度、打發升溫、切拌次數、鋪紙平整與烤箱預熱共 <strong>14 項診斷指標</strong>，每項皆附物理化學原理解說。
                 </div>
@@ -1206,17 +1264,17 @@
 
             <div class="prompt-card">
               <div class="prompt-head">
-                <span class="prompt-role">💬 調整 Prompt #5：零外部依賴音效保護</span>
+                <span class="prompt-role">▸ 調整 Prompt #5：零外部依賴音效保護</span>
                 <span class="prompt-badge">soundEffects.ts</span>
               </div>
               <div class="bubble-user">
-                <div class="bubble-label" style="color:var(--caramel-dark);">👤 開發者技術要求</div>
+                <div class="bubble-label" style="color:var(--caramel-dark);">◆ 開發者技術要求</div>
                 <div>
                   「不想為了音效去載一堆外部 MP3 造成部署破圖或載入失敗，請改用原生 <strong>Web Audio API</strong> 合成電子秤嗶聲、打發與成功音效，並加上容錯避免瀏覽器擋音訊時畫面當掉。」
                 </div>
               </div>
               <div class="bubble-ai">
-                <div class="bubble-label" style="color:var(--navy);">🤖 Antigravity 實作成果</div>
+                <div class="bubble-label" style="color:var(--navy);">✦ Antigravity 實作成果</div>
                 <div>
                   以正弦波／三角波即時合成 Tare 歸零雙音、攪拌與出爐和弦，全函式包覆 <code style="background:#dde6f3;padding:1px 4px;border-radius:4px;">try / catch</code> 與頂部一鍵靜音開關。
                 </div>
@@ -1246,17 +1304,17 @@
           <div class="col-6" style="display:flex;flex-direction:column;gap:13px;">
             <div class="prompt-card">
               <div class="prompt-head">
-                <span class="prompt-role">💬 關鍵升級 Prompt #6：精裝食譜書視覺改造</span>
+                <span class="prompt-role">▸ 關鍵升級 Prompt #6：精裝食譜書視覺改造</span>
                 <span class="prompt-badge">2026-12-18 Spec</span>
               </div>
               <div class="bubble-user">
-                <div class="bubble-label" style="color:var(--caramel-dark);">👤 開發者視覺升級指令</div>
+                <div class="bubble-label" style="color:var(--caramel-dark);">◆ 開發者視覺升級指令</div>
                 <div>
                   「初版的純 SVG 卡片太像一般網頁表單，想升級成<strong>法式藍帶精裝食譜書 × 手作水彩繪本風</strong>！請先擬定設計規格、統一美術 Prompt 生成所有食材與結局水彩插圖，再加上細緻的粒子氛圍特效，但不能破壞原本任何功能。」
                 </div>
               </div>
               <div class="bubble-ai">
-                <div class="bubble-label" style="color:var(--navy);">🤖 Antigravity 升級落地</div>
+                <div class="bubble-label" style="color:var(--navy);">✦ Antigravity 升級落地</div>
                 <div>
                   1. 生成 13 張統一色調 <code style="background:#dde6f3;padding:1px 4px;border-radius:4px;">#FFFDF7</code> 水彩 WebP 插畫並實作圖片載入失敗自動降級回 SVG。<br />
                   2. 新增純原生 HTML5 <code style="background:#dde6f3;padding:1px 4px;border-radius:4px;">&lt;StorybookCanvasFx /&gt;</code>（6 種動態粒子：奶油光暈、落粉細雪、烤箱蒸氣、慶祝金粉、焦煙）。<br />
@@ -1267,7 +1325,7 @@
 
             <!-- Palette & Typography Swatch Card -->
             <div class="storybook-card" style="padding:14px 16px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;">
-              <div style="font-size:12px;font-weight:800;color:var(--navy);letter-spacing:.05em;">🎨 專案視覺設計系統（本簡報亦完整沿用）</div>
+              <div style="font-size:12px;font-weight:800;color:var(--navy);letter-spacing:.05em;">✦ 專案視覺設計系統（本簡報亦完整沿用）</div>
               <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
                 <div style="text-align:center;">
                   <div style="height:30px;border-radius:8px;background:#f9f4e8;border:1px solid #d5c199;"></div>
@@ -1471,7 +1529,7 @@
               <img src="../assets/images/ending-perfect.webp" alt="藍帶完美蛋糕" class="watercolor-art" />
             </div>
             <div>
-              <span class="prompt-badge" style="background:var(--navy);color:var(--lemon-soft);border-color:var(--lemon);">👑 法式藍帶金獎</span>
+              <span class="prompt-badge" style="background:var(--navy);color:var(--lemon-soft);border-color:var(--lemon);">★ 法式藍帶金獎</span>
               <h3 class="font-serif-tc" style="font-size:16px;font-weight:900;color:var(--navy);margin:6px 0 4px;">極致完美檸檬海綿蛋糕</h3>
               <p style="font-size:11.8px;line-height:1.5;color:#465061;">
                 <strong>觸發條件</strong>：全原料依人數精準換算，低筋麵粉、控溫打發、適度切拌、180°C 預熱烘烤全數達標。
@@ -1485,7 +1543,7 @@
               <img src="../assets/images/ending-piggy.webp" alt="吃成豬豬結局" class="watercolor-art" />
             </div>
             <div>
-              <span class="prompt-badge" style="background:#fde8ef;color:#9d174d;border-color:#f4b6cc;">🐷 最高優先搞笑彩蛋</span>
+              <span class="prompt-badge" style="background:#fde8ef;color:#9d174d;border-color:#f4b6cc;">✦ 最高優先搞笑彩蛋</span>
               <h3 class="font-serif-tc" style="font-size:16px;font-weight:900;color:var(--navy);margin:6px 0 4px;">吃成豬豬！大胃王派對</h3>
               <p style="font-size:11.8px;line-height:1.5;color:#465061;">
                 <strong>觸發條件</strong>：目標人數 &lt; 10 人份，卻有 ≥3 項主料直接照抄 10 人份原食譜克數，麵糊暴走！
@@ -1499,7 +1557,7 @@
               <img src="../assets/images/ending-cracked.webp" alt="表面裂開結局" class="watercolor-art" />
             </div>
             <div>
-              <span class="prompt-badge">💥 麵筋失控 / 結構失敗</span>
+              <span class="prompt-badge">◆ 麵筋失控 / 結構失敗</span>
               <h3 class="font-serif-tc" style="font-size:16px;font-weight:900;color:var(--navy);margin:6px 0 4px;">大峽谷爆裂火山蛋糕</h3>
               <p style="font-size:11.8px;line-height:1.5;color:#465061;">
                 <strong>觸發條件</strong>：誤選中/高筋麵粉、麵粉過量、切拌超過 24 次出筋，或烤溫過高撕裂表皮。
@@ -1513,7 +1571,7 @@
               <img src="../assets/images/ending-darkEdges.webp" alt="邊緣焦黑結局" class="watercolor-art" />
             </div>
             <div>
-              <span class="prompt-badge">🔥 溫度超標 / 焦糖過度</span>
+              <span class="prompt-badge">◆ 溫度超標 / 焦糖過度</span>
               <h3 class="font-serif-tc" style="font-size:16px;font-weight:900;color:var(--navy);margin:6px 0 4px;">黑森林邊界焦黑蛋糕</h3>
               <p style="font-size:11.8px;line-height:1.5;color:#465061;">
                 <strong>觸發條件</strong>：白糖超量 (+20% 以上) 加速焦糖化與梅納反應，或烤箱溫度高於 195°C。
@@ -1527,7 +1585,7 @@
               <img src="../assets/images/ending-denseDry.webp" alt="組織乾硬結局" class="watercolor-art" />
             </div>
             <div>
-              <span class="prompt-badge">🧱 消泡失誤 / 組織乾硬</span>
+              <span class="prompt-badge">◆ 消泡失誤 / 組織乾硬</span>
               <h3 class="font-serif-tc" style="font-size:16px;font-weight:900;color:var(--navy);margin:6px 0 4px;">檸檬水泥磚乾硬蛋糕</h3>
               <p style="font-size:11.8px;line-height:1.5;color:#465061;">
                 <strong>觸發條件</strong>：全蛋升溫過快蛋白質熟化消泡、糖量失衡，或低溫 (&lt;165°C) 長時間烤乾水分。
@@ -1541,7 +1599,7 @@
               <img src="../assets/images/ending-uneven.webp" alt="形狀歪斜結局" class="watercolor-art" />
             </div>
             <div>
-              <span class="prompt-badge">📐 平整失誤 / 歪斜受熱</span>
+              <span class="prompt-badge">◆ 平整失誤 / 歪斜受熱</span>
               <h3 class="font-serif-tc" style="font-size:16px;font-weight:900;color:var(--navy);margin:6px 0 4px;">比薩斜塔失衡蛋糕</h3>
               <p style="font-size:11.8px;line-height:1.5;color:#465061;">
                 <strong>觸發條件</strong>：入模未用刮刀抹平、未提前預熱 180°C 或烘烤時間偏離標準導致受熱膨脹不均。
@@ -1572,14 +1630,14 @@
             <div class="shot-frame" style="flex:1;display:flex;flex-direction:column;" data-zoom="./screenshots/08-stage4-perfect.webp" data-caption="Stage 4 藍帶完美結局：裱框水彩畫作＋慶祝金粉粒子＋藍帶主廚講評">
               <div class="shot-topbar">
                 <div class="shot-dots"><span></span><span></span><span></span></div>
-                <div class="shot-caption">實機畫面｜👑 藍帶最高榮譽完美結局（點圖放大）</div>
+                <div class="shot-caption">實機畫面｜★ 藍帶最高榮譽完美結局（點圖放大）</div>
               </div>
               <img src="./screenshots/08-stage4-perfect.webp" alt="完美結局畫面" class="shot-img" style="flex:1;object-fit:cover;object-position:top;max-height:390px;" />
             </div>
 
             <div class="storybook-card" style="padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;">
               <div style="font-size:12.5px;color:#3d4656;">
-                <strong style="color:var(--navy);">🎓 課堂展示友善設計</strong>：右上角 <code style="background:#f3ebd8;padding:1px 6px;border-radius:4px;">Demo 輔助</code> 選單可一鍵切換 6 種結局，無須重頭操作即可檢閱全部科學診斷。
+                <strong style="color:var(--navy);">✦ 課堂展示友善設計</strong>：右上角 <code style="background:#f3ebd8;padding:1px 6px;border-radius:4px;">Demo 輔助</code> 選單可一鍵切換 6 種結局，無須重頭操作即可檢閱全部科學診斷。
               </div>
               <button class="nav-btn" style="background:var(--navy);color:var(--lemon-soft);white-space:nowrap;padding:6px 12px;" data-zoom="./screenshots/11-demo-menu.webp" data-caption="頂部 Demo 輔助選單：一鍵填入精準換算克數、一鍵直達 6 大結局">
                 查看 Demo 選單截圖
@@ -1592,7 +1650,7 @@
             <div class="shot-frame" style="flex:1;display:flex;flex-direction:column;" data-zoom="./screenshots/10-stage4-piggy.webp" data-caption="隱藏彩蛋結局：選 1 人份卻照抄 10 人份克數觸發「吃成豬豬」">
               <div class="shot-topbar">
                 <div class="shot-dots"><span></span><span></span><span></span></div>
-                <div class="shot-caption">彩蛋實機｜🐷 吃成豬豬（忘記除算觸發）</div>
+                <div class="shot-caption">彩蛋實機｜✦ 吃成豬豬（忘記除算觸發）</div>
               </div>
               <img src="./screenshots/10-stage4-piggy.webp" alt="吃成豬豬結局畫面" class="shot-img" style="flex:1;object-fit:cover;object-position:top;max-height:215px;" />
             </div>
@@ -1627,7 +1685,7 @@
           <!-- Left 7 cols: Tech stack & reflections -->
           <div class="col-7" style="display:flex;flex-direction:column;gap:14px;">
             <div class="storybook-card" style="padding:18px 22px;">
-              <h3 class="font-serif-tc" style="font-size:17px;font-weight:900;color:var(--navy);margin-bottom:10px;">🛠️ 專案技術架構總覽</h3>
+              <h3 class="font-serif-tc" style="font-size:17px;font-weight:900;color:var(--navy);margin-bottom:10px;">◆ 專案技術架構總覽</h3>
               <div style="display:flex;flex-wrap:wrap;gap:8px;">
                 <span class="prompt-badge" style="font-size:12px;padding:5px 11px;">React 18 + Vite</span>
                 <span class="prompt-badge" style="font-size:12px;padding:5px 11px;">TypeScript 嚴格型別</span>
@@ -1641,7 +1699,7 @@
 
             <div class="storybook-card" style="padding:18px 22px;flex:1;display:flex;flex-direction:column;justify-content:space-between;">
               <div>
-                <h3 class="font-serif-tc" style="font-size:17px;font-weight:900;color:var(--navy);margin-bottom:8px;">✨ AI 協作開發心得與未來展望</h3>
+                <h3 class="font-serif-tc" style="font-size:17px;font-weight:900;color:var(--navy);margin-bottom:8px;">✦ AI 協作開發心得與未來展望</h3>
                 <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;font-size:13.5px;line-height:1.58;color:#3d4656;">
                   <li><strong style="color:var(--navy);">1. 規格先行讓 AI 更可控</strong>：透過 <code style="background:#f3ebd8;padding:1px 5px;border-radius:4px;">AGENTS.md</code> 鎖定狀態機與驗收準則，大幅減少反覆溝通與功能回歸。</li>
                   <li><strong style="color:var(--navy);">2. 單一平台整合程式與美術</strong>：在 Google Antigravity 同步完成互動邏輯與法式水彩繪本插圖，兼顧技術深度與美感完成度。</li>
@@ -1669,7 +1727,7 @@
 
               <div style="width:100%;display:flex;flex-direction:column;gap:11px;">
                 <a class="btn-gold" style="width:100%;padding:12px 16px;" href="https://alpacamymac.github.io/cordon-bleu-lemon-sponge-cake/" target="_blank" rel="noopener">
-                  <span>🌐</span>
+                  <span>✦</span>
                   <span>開啟 GitHub Pages 線上遊戲</span>
                 </a>
                 <div style="font-size:11px;color:var(--ink-muted);word-break:break-all;background:#f7f0e0;padding:6px 10px;border-radius:8px;border:1px solid #e3d3b1;">
@@ -1678,11 +1736,11 @@
 
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;">
                   <a class="btn-youtube-slot linked js-youtube-link-1" style="width:100%;padding:11px 10px;font-size:13px;" href="https://youtu.be/FvC0-wbeE0o?si=dKunDQHFtijvCsDI" target="_blank" rel="noopener">
-                    <span>▶</span>
+                    <span>&#9656;</span>
                     <span class="js-youtube-label-1">YouTube 展示影片 ①</span>
                   </a>
                   <a class="btn-youtube-slot linked js-youtube-link-2" style="width:100%;padding:11px 10px;font-size:13px;" href="https://youtu.be/hpF5Udsle-w?si=_ZbQ7ysSxxeSU2Ey" target="_blank" rel="noopener">
-                    <span>▶</span>
+                    <span>&#9656;</span>
                     <span class="js-youtube-label-2">YouTube 展示影片 ②</span>
                   </a>
                 </div>
@@ -1717,8 +1775,8 @@
 
   <button class="nav-btn" id="btn-overview" title="總覽全部頁面 (G)">⊞ 總覽</button>
   <button class="nav-btn" id="btn-fullscreen" title="全螢幕投影 (F)">⛶ 全螢幕</button>
-  <button class="nav-btn" id="btn-print" title="列印或另存 PDF">🖨 PDF</button>
-  <a class="nav-btn" href="../" target="_blank" rel="noopener" style="background:rgba(233,196,76,0.18);color:var(--lemon-soft);border-color:rgba(233,196,76,0.5);">🎮 開啟遊戲</a>
+  <button class="nav-btn" id="btn-print" title="列印或另存 PDF">PDF 匯出</button>
+  <a class="nav-btn" href="../" target="_blank" rel="noopener" style="background:rgba(233,196,76,0.18);color:var(--lemon-soft);border-color:rgba(233,196,76,0.5);">✦ 開啟遊戲</a>
 </div>
 
 <!-- Overview Modal -->
@@ -1743,7 +1801,7 @@
 <script>
   /**
    * =====================================================================
-   * 🎬 YouTube 影片連結設定區（可直接修改網址或顯示名稱）
+   * YouTube 影片連結設定區（可直接修改網址或顯示名稱）
    * =====================================================================
    */
   const YOUTUBE_VIDEOS = [
@@ -1847,7 +1905,13 @@
     secButtons.forEach((b) => b.addEventListener('click', () => goTo(parseInt(b.dataset.jump, 10))));
     document.getElementById('btn-overview').addEventListener('click', () => overviewModal.classList.toggle('open'));
     document.getElementById('btn-close-overview').addEventListener('click', () => overviewModal.classList.remove('open'));
-    document.getElementById('btn-print').addEventListener('click', () => window.print());
+    document.getElementById('btn-print').addEventListener('click', () => {
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => setTimeout(() => window.print(), 120));
+      } else {
+        window.print();
+      }
+    });
     document.getElementById('btn-fullscreen').addEventListener('click', () => {
       if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
       else document.exitFullscreen?.().catch(() => {});
