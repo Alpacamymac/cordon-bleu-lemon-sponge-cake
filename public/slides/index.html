@@ -1,0 +1,1906 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>藍帶檸檬海綿蛋糕挑戰賽 — 期末專題簡報 | 林亮吟</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍋</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Serif+TC:wght@500;700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --parchment-50: #fffdf7;
+      --parchment-100: #f9f4e8;
+      --parchment-200: #f3ebd8;
+      --parchment-300: #e5d8bc;
+      --parchment-400: #d5c199;
+      --navy: #14213d;
+      --navy-mid: #1d3557;
+      --navy-dark: #0e182d;
+      --lemon: #e9c44c;
+      --lemon-soft: #f6e39c;
+      --lemon-deep: #c4921c;
+      --caramel: #a65a2e;
+      --caramel-dark: #7c3f1e;
+      --ink: #1d2432;
+      --ink-muted: #5a6270;
+      --sage: #2d6a4f;
+      --sage-bg: #edf7f1;
+      --rose: #9b2226;
+      --rose-bg: #fdf1f1;
+      --slide-w: 1280px;
+      --slide-h: 720px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #10192b;
+      background-image:
+        radial-gradient(circle at 18% 15%, rgba(233, 196, 76, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 82% 85%, rgba(166, 90, 46, 0.14) 0%, transparent 48%);
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+      color: var(--ink);
+      user-select: none;
+    }
+
+    .font-serif-tc { font-family: 'Noto Serif TC', Georgia, serif; }
+    .font-french { font-family: 'Cormorant Garamond', 'Noto Serif TC', Georgia, serif; }
+
+    /* ===== Stage & Proportional 16:9 Scaling ===== */
+    #viewport {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 52px;
+    }
+
+    #deck-stage {
+      position: relative;
+      width: var(--slide-w);
+      height: var(--slide-h);
+      transform-origin: center center;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow:
+        0 32px 90px rgba(0, 0, 0, 0.55),
+        0 0 0 1px rgba(233, 196, 76, 0.35);
+      background: var(--parchment-100);
+    }
+
+    /* ===== Individual Slide Canvas ===== */
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      padding: 40px 52px 38px;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--parchment-100);
+      background-image:
+        radial-gradient(circle at 10% 12%, rgba(233, 196, 76, 0.17) 0%, transparent 44%),
+        radial-gradient(circle at 90% 88%, rgba(166, 90, 46, 0.10) 0%, transparent 44%),
+        radial-gradient(circle at 86% 10%, rgba(29, 53, 87, 0.06) 0%, transparent 36%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23p)' opacity='0.045'/%3E%3C/svg%3E");
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(28px) scale(0.99);
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0) scale(1);
+      z-index: 2;
+    }
+
+    .slide.prev {
+      opacity: 0;
+      transform: translateX(-28px) scale(0.99);
+    }
+
+    /* Double-gold inner book frame on every slide */
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(212, 165, 55, 0.42);
+      box-shadow: inset 0 0 0 4px rgba(255, 253, 247, 0.55), inset 0 0 0 5px rgba(20, 33, 61, 0.08);
+      pointer-events: none;
+    }
+
+    /* Slide Header */
+    .slide-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(213, 193, 153, 0.85);
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: var(--lemon-soft);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      border: 1px solid rgba(233, 196, 76, 0.45);
+      margin-bottom: 6px;
+    }
+
+    .section-pill .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--lemon);
+    }
+
+    .slide-title {
+      font-family: 'Noto Serif TC', Georgia, serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.22;
+      letter-spacing: -0.01em;
+    }
+
+    .slide-subtitle {
+      font-family: 'Cormorant Garamond', 'Noto Serif TC', Georgia, serif;
+      font-style: italic;
+      font-size: 15px;
+      color: var(--caramel);
+      margin-top: 2px;
+    }
+
+    .page-tag {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--caramel-dark);
+      background: var(--parchment-50);
+      border: 1px solid var(--parchment-300);
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .slide-body {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ===== Shared Patisserie Storybook Components ===== */
+    .storybook-card {
+      background: linear-gradient(180deg, rgba(255, 253, 247, 0.97) 0%, rgba(250, 245, 232, 0.94) 100%);
+      border: 1px solid #dccaa4;
+      border-radius: 18px;
+      box-shadow:
+        0 10px 26px -12px rgba(20, 33, 61, 0.14),
+        inset 0 0 0 3px #fffdf7,
+        inset 0 0 0 4px rgba(212, 165, 55, 0.25);
+    }
+
+    .watercolor-frame {
+      position: relative;
+      background: radial-gradient(circle at 50% 45%, #ffffff 0%, #fffdf7 72%, #f5ecda 100%);
+      border: 1px solid #d7c39a;
+      border-radius: 18px;
+      box-shadow:
+        0 10px 26px -12px rgba(20, 33, 61, 0.18),
+        inset 0 0 0 5px #fffdf7,
+        inset 0 0 0 6px rgba(196, 154, 58, 0.34);
+    }
+
+    .watercolor-art {
+      mix-blend-mode: multiply;
+      filter: contrast(1.03) saturate(1.04);
+    }
+
+    .wax-seal {
+      background: radial-gradient(circle at 32% 28%, #264673 0%, #14213d 72%, #0d1629 100%);
+      border: 1.5px solid rgba(233, 196, 76, 0.7);
+      box-shadow: 0 4px 12px rgba(20, 33, 61, 0.28), inset 0 1px 2px rgba(255, 255, 255, 0.22);
+      color: var(--lemon-soft);
+    }
+
+    /* Screenshot Mockup Frame */
+    .shot-frame {
+      position: relative;
+      background: #fffdf7;
+      border: 1px solid #d5c199;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px -12px rgba(20, 33, 61, 0.22);
+      cursor: zoom-in;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .shot-frame:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px -12px rgba(20, 33, 61, 0.3);
+    }
+
+    .shot-topbar {
+      height: 22px;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      border-bottom: 1px solid rgba(233, 196, 76, 0.35);
+    }
+
+    .shot-dots {
+      display: flex;
+      gap: 5px;
+    }
+    .shot-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(246, 227, 156, 0.45);
+    }
+    .shot-dots span:first-child { background: #e9c44c; }
+
+    .shot-caption {
+      font-size: 10px;
+      color: var(--lemon-soft);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .shot-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    /* Prompt Conversation Card */
+    .prompt-card {
+      background: #fffdf7;
+      border: 1px solid #dccaa4;
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 8px 20px -12px rgba(20, 33, 61, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .prompt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 7px;
+      border-bottom: 1px dashed #e2d3b3;
+    }
+
+    .prompt-role {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .prompt-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #f5ecda;
+      color: var(--caramel-dark);
+      border: 1px solid #dec99f;
+    }
+
+    .bubble-user {
+      background: #f4ecda;
+      border-left: 3.5px solid var(--caramel);
+      border-radius: 4px 12px 12px 12px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .bubble-ai {
+      background: #eef3fa;
+      border-left: 3.5px solid var(--navy-mid);
+      border-radius: 4px 12px 12px 12px;
+      padding: 9px 12px;
+      font-size: 12px;
+      line-height: 1.52;
+      color: #1f2e47;
+    }
+
+    .bubble-label {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 3px;
+      opacity: 0.85;
+    }
+
+    /* Buttons / Links */
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #e9c44c 0%, #d49b27 100%);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 13.5px;
+      text-decoration: none;
+      border: 1px solid #b88218;
+      box-shadow: 0 8px 18px -6px rgba(184, 130, 24, 0.45), inset 0 1px 0 rgba(255, 250, 224, 0.7);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn-gold:hover { transform: translateY(-1px); box-shadow: 0 12px 22px -6px rgba(184, 130, 24, 0.55); }
+
+    .btn-navy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1d3557 0%, #14213d 100%);
+      color: var(--lemon-soft);
+      font-weight: 700;
+      font-size: 13.5px;
+      text-decoration: none;
+      border: 1px solid rgba(233, 196, 76, 0.45);
+      box-shadow: 0 8px 18px -6px rgba(20, 33, 61, 0.35);
+      transition: transform 0.18s ease;
+    }
+    .btn-navy:hover { transform: translateY(-1px); }
+
+    .btn-youtube-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: #fff5f5;
+      color: #9b2226;
+      font-weight: 800;
+      font-size: 13.5px;
+      text-decoration: none;
+      border: 1.5px dashed #d6686c;
+      transition: all 0.18s ease;
+    }
+    .btn-youtube-slot.linked {
+      background: linear-gradient(135deg, #d62828 0%, #9b2226 100%);
+      color: #ffffff;
+      border: 1px solid #801b1e;
+      box-shadow: 0 8px 18px -6px rgba(155, 34, 38, 0.4);
+    }
+
+    /* Utility Grids */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .grid-12 { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
+    .col-5 { grid-column: span 5; }
+    .col-6 { grid-column: span 6; }
+    .col-7 { grid-column: span 7; }
+    .col-4 { grid-column: span 4; }
+    .col-8 { grid-column: span 8; }
+
+    /* ===== Slide 1 Cover Specific ===== */
+    .cover-slide {
+      padding: 46px 56px;
+      justify-content: center;
+    }
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1.28fr 0.92fr;
+      gap: 38px;
+      align-items: center;
+      height: 100%;
+      position: relative;
+      z-index: 2;
+    }
+    .cover-title {
+      font-family: 'Noto Serif TC', Georgia, serif;
+      font-size: 46px;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.18;
+      margin: 14px 0 8px;
+    }
+    .cover-french {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 21px;
+      color: var(--caramel);
+      letter-spacing: 0.02em;
+    }
+    .gold-rule {
+      width: 90px;
+      height: 2.5px;
+      background: linear-gradient(90deg, var(--lemon-deep), var(--lemon), transparent);
+      margin: 16px 0;
+      border-radius: 2px;
+    }
+    .author-ribbon {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 18px;
+      background: var(--parchment-50);
+      border: 1px solid #d9c499;
+      border-radius: 14px;
+      box-shadow: 0 6px 16px -10px rgba(20, 33, 61, 0.2);
+      margin-top: 16px;
+    }
+    .cover-art-box {
+      width: 390px;
+      height: 390px;
+      margin: 0 auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .corner-ornament {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: rgba(196, 146, 28, 0.72);
+      border-style: solid;
+      border-width: 0;
+    }
+    .c-tl { top: 12px; left: 12px; border-top-width: 2px; border-left-width: 2px; }
+    .c-tr { top: 12px; right: 12px; border-top-width: 2px; border-right-width: 2px; }
+    .c-bl { bottom: 12px; left: 12px; border-bottom-width: 2px; border-left-width: 2px; }
+    .c-br { bottom: 12px; right: 12px; border-bottom-width: 2px; border-right-width: 2px; }
+
+    /* ===== Slide 9 Five Minigames Bento ===== */
+    .minigame-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      grid-template-rows: 1fr 1fr;
+      gap: 14px;
+      flex: 1;
+      min-height: 0;
+    }
+    .mg-card {
+      background: #fffdf7;
+      border: 1px solid #d9c69e;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 18px -12px rgba(20, 33, 61, 0.2);
+      cursor: zoom-in;
+      transition: transform 0.18s ease;
+    }
+    .mg-card:hover { transform: translateY(-2px); }
+    .mg-span-2 { grid-column: span 2; }
+    .mg-span-3 { grid-column: span 3; }
+    .mg-thumb {
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      background: var(--parchment-100);
+      border-bottom: 1px solid #e5d8bc;
+    }
+    .mg-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 28%;
+      display: block;
+    }
+    .mg-meta {
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fffdf7;
+    }
+
+    /* ===== Slide 10 Six Endings Grid ===== */
+    .endings-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: 1fr 1fr;
+      gap: 16px;
+      flex: 1;
+      min-height: 0;
+    }
+    .ending-card {
+      background: linear-gradient(180deg, #fffdf7 0%, #faf4e6 100%);
+      border: 1px solid #dac69d;
+      border-radius: 16px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 8px 20px -12px rgba(20, 33, 61, 0.15);
+    }
+    .ending-card.featured {
+      border-color: #c4921c;
+      box-shadow: 0 10px 24px -10px rgba(196, 146, 28, 0.35), inset 0 0 0 2px rgba(233, 196, 76, 0.35);
+    }
+    .ending-art {
+      width: 112px;
+      height: 112px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: radial-gradient(circle, #fff 0%, #fffdf7 75%, #f3ebd8 100%);
+      border: 1px solid #e3d3b1;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ending-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* ===== Bottom Floating Navigation Bar ===== */
+    #nav-bar {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(20, 33, 61, 0.94);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(233, 196, 76, 0.42);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+      color: var(--parchment-50);
+      font-size: 12px;
+      max-width: calc(100vw - 20px);
+      overflow-x: auto;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--parchment-50);
+      border: 1px solid rgba(233, 196, 76, 0.25);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .nav-btn:hover { background: rgba(233, 196, 76, 0.22); border-color: var(--lemon); color: var(--lemon-soft); }
+    .nav-btn.active-sec { background: var(--lemon); color: var(--navy); border-color: var(--lemon); }
+
+    .nav-divider { width: 1px; height: 16px; background: rgba(233, 196, 76, 0.25); }
+
+    #progress-line {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 3.5px;
+      background: linear-gradient(90deg, var(--navy-mid), var(--lemon-deep), var(--lemon));
+      transition: width 0.35s ease;
+      z-index: 10;
+    }
+
+    /* ===== Overview Grid Modal ===== */
+    #overview-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(14, 24, 45, 0.94);
+      backdrop-filter: blur(8px);
+      display: none;
+      flex-direction: column;
+      padding: 26px 36px;
+      overflow-y: auto;
+    }
+    #overview-modal.open { display: flex; }
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .ov-item {
+      background: var(--parchment-50);
+      border: 2px solid rgba(233, 196, 76, 0.35);
+      border-radius: 14px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+    }
+    .ov-item:hover, .ov-item.current {
+      border-color: var(--lemon);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    /* ===== Image Lightbox ===== */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(10, 16, 30, 0.92);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 14px;
+      padding: 28px;
+      cursor: zoom-out;
+    }
+    #lightbox.open { display: flex; }
+    #lightbox img {
+      max-width: 92vw;
+      max-height: 82vh;
+      border-radius: 14px;
+      border: 2px solid rgba(233, 196, 76, 0.55);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+      background: #fffdf7;
+    }
+    #lightbox-caption {
+      color: var(--lemon-soft);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* ===== Print / PDF Support ===== */
+    @media print {
+      html, body { overflow: visible; background: white; height: auto; }
+      #nav-bar, #overview-modal, #lightbox, #progress-line { display: none !important; }
+      #viewport { position: static; padding: 0; display: block; }
+      #deck-stage { width: 1280px; height: auto; transform: none !important; box-shadow: none; overflow: visible; border-radius: 0; }
+      .slide {
+        position: relative !important;
+        opacity: 1 !important;
+        transform: none !important;
+        pointer-events: auto !important;
+        width: 1280px;
+        height: 720px;
+        page-break-after: always;
+        break-after: page;
+      }
+      @page { size: 1280px 720px; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="viewport">
+  <div id="deck-stage">
+    <div id="progress-line" style="width: 8.33%;"></div>
+
+    <!-- ================================================================
+         SLIDE 01 : 封面頁 (Cover)
+         ================================================================ -->
+    <section class="slide cover-slide active" data-title="封面｜藍帶檸檬海綿蛋糕挑戰賽" data-section="cover">
+      <div class="cover-grid">
+        <div>
+          <div class="section-pill">
+            <span class="dot"></span>
+            <span class="font-french" style="font-style:italic;font-size:13px;">Le Cordon Bleu Paris</span>
+            <span style="opacity:.45;">·</span>
+            <span>生成式 AI 期末專題簡報</span>
+          </div>
+
+          <h1 class="cover-title">
+            藍帶檸檬海綿蛋糕<br />互動烘焙挑戰賽
+          </h1>
+          <p class="cover-french">
+            Génoise au Citron · Interactive Baking Science &amp; Multi-Ending Web Game
+          </p>
+
+          <div class="gold-rule"></div>
+
+          <p style="font-size:15.5px;line-height:1.72;color:#3d4656;max-width:590px;">
+            全程透過 <strong style="color:var(--navy);">Google Antigravity</strong> 協作開發，結合法式藍帶烘焙物理化學知識、
+            不劇透的「10 人份比例換算考驗」、五大線性互動小遊戲與六大水彩繪本多重結局。
+          </p>
+
+          <div class="author-ribbon">
+            <div class="wax-seal" style="width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;">
+              林
+            </div>
+            <div>
+              <div style="font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--caramel);text-transform:uppercase;">Presenter · 專題製作</div>
+              <div class="font-serif-tc" style="font-size:18px;font-weight:900;color:var(--navy);">
+                資管四乙　112306006　林亮吟
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;">
+            <a class="btn-gold" href="https://alpacamymac.github.io/cordon-bleu-lemon-sponge-cake/" target="_blank" rel="noopener">
+              <span>🎮</span>
+              <span>GitHub Pages 線上遊玩</span>
+            </a>
+            <a class="btn-youtube-slot linked js-youtube-link-1" href="https://youtu.be/FvC0-wbeE0o?si=dKunDQHFtijvCsDI" target="_blank" rel="noopener">
+              <span>▶</span>
+              <span class="js-youtube-label-1">YouTube 展示影片 ①</span>
+            </a>
+            <a class="btn-youtube-slot linked js-youtube-link-2" href="https://youtu.be/hpF5Udsle-w?si=_ZbQ7ysSxxeSU2Ey" target="_blank" rel="noopener">
+              <span>▶</span>
+              <span class="js-youtube-label-2">YouTube 展示影片 ②</span>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <div class="watercolor-frame cover-art-box">
+            <span class="corner-ornament c-tl"></span>
+            <span class="corner-ornament c-tr"></span>
+            <span class="corner-ornament c-bl"></span>
+            <span class="corner-ornament c-br"></span>
+            <img src="../assets/images/hero-lemon-cake.webp" alt="法式水彩檸檬海綿蛋糕主視覺" class="watercolor-art" style="width:300px;height:300px;object-fit:contain;" />
+            <div style="margin-top:8px;padding:4px 14px;border-radius:999px;background:var(--navy);color:var(--lemon-soft);font-size:11px;font-weight:700;letter-spacing:.08em;">
+              ✦ Atelier de Pâtisserie · Paris ✦
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SLIDE 02 : 一、使用的模型與工具分工 (Google Antigravity)
+         ================================================================ -->
+    <section class="slide" data-title="一、使用的 AI 模型與工具" data-section="model">
+      <div class="slide-header">
+        <div>
+          <div class="section-pill"><span class="dot"></span>PART I · AI MODEL &amp; WORKFLOW</div>
+          <h2 class="slide-title">一、使用的模型：Google Antigravity 全流程協作</h2>
+          <p class="slide-subtitle">Single Agentic Workspace · From Architecture &amp; TypeScript Code to Watercolor Art</p>
+        </div>
+        <div class="page-tag">02 / 12</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-12" style="flex:1;align-items:stretch;">
+          <!-- Left 7 cols: Antigravity Model & Capabilities -->
+          <div class="col-7" style="display:flex;flex-direction:column;gap:14px;">
+            <div class="storybook-card" style="padding:18px 22px;display:flex;gap:16px;align-items:flex-start;">
+              <div class="wax-seal" style="width:48px;height:48px;border-radius:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:22px;">
+                🧠
+              </div>
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+                  <h3 class="font-serif-tc" style="font-size:18px;font-weight:900;color:var(--navy);">Google Antigravity（Gemini 推理與程式代理）</h3>
+                  <span class="prompt-badge">核心開發</span>
+                </div>
+                <p style="font-size:13.5px;line-height:1.62;color:#3d4656;">
+                  採用 Google Antigravity 作為單一主力 AI 開發平台，透過高推理能力的 Gemini 模型直接理解專案脈絡、
+                  撰寫嚴格型別的 <strong>React 18 + TypeScript + Tailwind CSS</strong> 程式碼，並在終端機即時執行
+                  <code style="background:#f3ebd8;padding:1px 6px;border-radius:4px;font-size:12px;">tsc &amp;&amp; vite build</code> 自動驗證零錯誤。
+                </p>
+              </div>
+            </div>
+
+            <div class="storybook-card" style="padding:18px 22px;display:flex;gap:16px;align-items:flex-start;">
+              <div class="wax-seal" style="width:48px;height:48px;border-radius:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:22px;">
+                🎨
+              </div>
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+                  <h3 class="font-serif-tc" style="font-size:18px;font-weight:900;color:var(--navy);">內建圖像生成代理（Nano Banana 水彩繪本生成）</h3>
+                  <span class="prompt-badge">美術統一</span>
+                </div>
+                <p style="font-size:13.5px;line-height:1.62;color:#3d4656;">
+                  於同一個 Antigravity 工作區內調用圖像生成代理，以一致的法式水彩繪本英文美術指令（暖象牙紙底
+                  <code style="background:#f3ebd8;padding:1px 6px;border-radius:4px;font-size:12px;">#FFFDF7</code> + 柔和水彩渲染 + 細緻色鉛筆線稿），
+                  批次生成 <strong>13 張專屬插畫</strong>（主視覺、食材圖鑑與 6 大結局）。
+                </p>
+              </div>
+            </div>
+
+            <div class="storybook-card" style="padding:16px 22px;background:linear-gradient(135deg,#14213d 0%,#1d3557 100%);color:#fffdf7;border-color:rgba(233,196,76,0.45);">
+              <div style="font-size:12px;font-weight:800;color:var(--lemon);letter-spacing:.08em;margin-bottom:8px;">
+                ✦ AGENTIC 開發工作流（為何選擇 Google Antigravity）
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;">
+                <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(233,196,76,0.3);border-radius:10px;padding:9px 6px;">
+                  <div style="font-weight:800;color:var(--lemon-soft);font-size:13px;">1. 規格對齊</div>
+                  <div style="font-size:11px;opacity:.85;margin-top:2px;">建立 AGENTS.md</div>
+                </div>
+                <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(233,196,76,0.3);border-radius:10px;padding:9px 6px;">
+                  <div style="font-weight:800;color:var(--lemon-soft);font-size:13px;">2. 分步計畫</div>
+                  <div style="font-size:11px;opacity:.85;margin-top:2px;">撰寫實作 Plan</div>
+                </div>
+                <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(233,196,76,0.3);border-radius:10px;padding:9px 6px;">
+                  <div style="font-weight:800;color:var(--lemon-soft);font-size:13px;">3. 程式＋美術</div>
+                  <div style="font-size:11px;opacity:.85;margin-top:2px;">同步開發與產圖</div>
+                </div>
+                <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(233,196,76,0.3);border-radius:10px;padding:9px 6px;">
+                  <div style="font-weight:800;color:var(--lemon-soft);font-size:13px;">4. 自動驗證</div>
+                  <div style="font-size:11px;opacity:.85;margin-top:2px;">編譯測試與部署</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 5 cols: Unified Watercolor Assets Showcase -->
+          <div class="col-5">
+            <div class="storybook-card" style="height:100%;padding:18px 20px;display:flex;flex-direction:column;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <h3 class="font-serif-tc" style="font-size:16px;font-weight:900;color:var(--navy);">Antigravity 統一畫風水彩資產範例</h3>
+                <span class="prompt-badge">WebP 輕量圖檔</span>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;">
+                <div class="watercolor-frame" style="padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                  <img src="../assets/images/ingredient-butter.webp" alt="無鹽奶油" class="watercolor-art" style="width:105px;height:105px;object-fit:contain;" />
+                  <div style="font-size:12.5px;font-weight:800;color:var(--navy);margin-top:4px;">無鹽奶油 170g</div>
+                  <div class="font-french" style="font-size:11px;font-style:italic;color:var(--caramel);">Unsalted Butter</div>
+                </div>
+                <div class="watercolor-frame" style="padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                  <img src="../assets/images/ingredient-eggs.webp" alt="全蛋" class="watercolor-art" style="width:105px;height:105px;object-fit:contain;" />
+                  <div style="font-size:12.5px;font-weight:800;color:var(--navy);margin-top:4px;">全蛋（3顆）150g</div>
+                  <div class="font-french" style="font-size:11px;font-style:italic;color:var(--caramel);">Whole Eggs</div>
+                </div>
+                <div class="watercolor-frame" style="padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                  <img src="../assets/images/ingredient-lemonJuice.webp" alt="新鮮檸檬汁" class="watercolor-art" style="width:105px;height:105px;object-fit:contain;" />
+                  <div style="font-size:12.5px;font-weight:800;color:var(--navy);margin-top:4px;">新鮮檸檬汁 50ml</div>
+                  <div class="font-french" style="font-size:11px;font-style:italic;color:var(--caramel);">Fresh Lemon Juice</div>
+                </div>
+                <div class="watercolor-frame" style="padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                  <img src="../assets/images/ingredient-flour.webp" alt="低筋麵粉" class="watercolor-art" style="width:105px;height:105px;object-fit:contain;" />
+                  <div style="font-size:12.5px;font-weight:800;color:var(--navy);margin-top:4px;">低筋麵粉 170g</div>
+                  <div class="font-french" style="font-size:11px;font-style:italic;color:var(--caramel);">Cake Flour</div>
+                </div>
+              </div>
+              <p style="font-size:11.5px;color:var(--ink-muted);margin-top:10px;text-align:center;">
+                搭配 CSS <code style="background:#f3ebd8;padding:1px 5px;border-radius:4px;">mix-blend-mode: multiply</code>，插畫自然融入暖色紙面無白邊。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SLIDE 03 : 二、專案想達成的目的
+         ================================================================ -->
+    <section class="slide" data-title="二、專案想達成的目的" data-section="purpose">
+      <div class="slide-header">
+        <div>
+          <div class="section-pill"><span class="dot"></span>PART II · PROJECT PURPOSE</div>
+          <h2 class="slide-title">二、專案目的：把「藍帶烘焙科學」變成好玩的試錯實驗室</h2>
+          <p class="slide-subtitle">Gamifying Culinary Science · Learning Ratio Math &amp; Baking Chemistry Through Play</p>
+        </div>
+        <div class="page-tag">03 / 12</div>
+      </div>
+
+      <div class="slide-body" style="justify-content:space-between;gap:16px;">
+        <div class="grid-2" style="flex:1;">
+          <!-- Left: Why / Problem -->
+          <div class="storybook-card" style="padding:22px 24px;display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span style="font-size:22px;">🔍</span>
+              <h3 class="font-serif-tc" style="font-size:20px;font-weight:900;color:var(--caramel-dark);">烘焙新手常見的三大痛點</h3>
+            </div>
+
+            <div style="background:#faf4e6;border:1px solid #e4d4b2;border-radius:12px;padding:13px 15px;">
+              <div style="font-weight:800;color:var(--navy);font-size:14.5px;margin-bottom:3px;">1. 食譜份量盲點：直接照抄 10 人份配方</div>
+              <p style="font-size:13px;line-height:1.58;color:#485161;">
+                專業食譜多以大量份數（如 10 人份）撰寫，初學者想做 1～2 人份卻容易忘記按比例除算，導致麵糊爆盤與比例失控。
+              </p>
+            </div>
+
+            <div style="background:#faf4e6;border:1px solid #e4d4b2;border-radius:12px;padding:13px 15px;">
+              <div style="font-weight:800;color:var(--navy);font-size:14.5px;margin-bottom:3px;">2. 只知其然不知其所以然：忽略物理化學原理</div>
+              <p style="font-size:13px;line-height:1.58;color:#485161;">
+                為什麼一定要用低筋麵粉？為什麼切拌不能過頭？為什麼全蛋升溫太快會變乾硬？傳統文字食譜難以讓人直覺體會。
+              </p>
+            </div>
+
+            <div style="background:#faf4e6;border:1px solid #e4d4b2;border-radius:12px;padding:13px 15px;">
+              <div style="font-weight:800;color:var(--navy);font-size:14.5px;margin-bottom:3px;">3. 真實烘焙試錯成本高、難以反覆實驗</div>
+              <p style="font-size:13px;line-height:1.58;color:#485161;">
+                真實廚房浪費食材又耗時；若能在網頁上零成本模擬「如果放錯麵粉或忘記預熱會怎樣」，學習印象更深刻！
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Goals -->
+          <div class="storybook-card" style="padding:22px 24px;display:flex;flex-direction:column;gap:14px;border-color:#c4921c;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span style="font-size:22px;">🎯</span>
+              <h3 class="font-serif-tc" style="font-size:20px;font-weight:900;color:var(--navy);">本專案達成的三大核心目標</h3>
+            </div>
+
+            <div style="background:#eef3fa;border-left:4px solid var(--navy);border-radius:8px 12px 12px 8px;padding:13px 15px;">
+              <div style="font-weight:800;color:var(--navy);font-size:14.5px;margin-bottom:3px;">✦ 設計「不劇透」的份量換算陷阱機制</div>
+              <p style="font-size:13px;line-height:1.58;color:#2c3a52;">
+                開局展示法式藍帶標準 <strong>10 人份</strong>食譜並由玩家自選目標人數（1 / 2 / 5 / 10 人份）；若忘記換算照抄原克數，出爐即觸發隱藏搞笑「<strong>吃成豬豬 🐷</strong>」結局！
+              </p>
+            </div>
+
+            <div style="background:#edf7f1;border-left:4px solid var(--sage);border-radius:8px 12px 12px 8px;padding:13px 15px;">
+              <div style="font-weight:800;color:var(--sage);font-size:14.5px;margin-bottom:3px;">✦ 4 大階段 × 5 款沉浸式線性烘焙小遊戲</div>
+              <p style="font-size:13px;line-height:1.58;color:#274c3b;">
+                將真實烘焙拆解為電子秤測重、融化奶油、全蛋隔水打發、過篩 J 字切拌、模具抹平、烤箱預熱溫控，搭配即時動態視覺與 Web Audio 音效。
+              </p>
+            </div>
+
+            <div style="background:#fdf6e3;border-left:4px solid var(--lemon-deep);border-radius:8px 12px 12px 8px;padding:13px 15px;">
+              <div style="font-weight:800;color:var(--caramel-dark);font-size:14.5px;margin-bottom:3px;">✦ 6 種多重結局 + 14 項藍帶主廚科學診斷</div>
+              <p style="font-size:13px;line-height:1.58;color:#5b3d18;">
+                依據操作數據量化失誤嚴重度，出爐揭曉專屬水彩蛋糕插畫，並逐條解析蛋白質變性、麵筋鏈結、梅納焦糖化與熱對流原理。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Engineering Goal Bar -->
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
+          <div style="background:var(--navy);color:var(--parchment-50);border-radius:12px;padding:11px 16px;display:flex;align-items:center;gap:10px;border:1px solid rgba(233,196,76,0.35);">
+            <span style="font-size:18px;">⚡</span>
+            <div style="font-size:12.5px;"><strong style="color:var(--lemon-soft);">純前端零後端部署</strong>：開網頁即玩，GitHub Pages 自動化發布</div>
+          </div>
+          <div style="background:var(--navy);color:var(--parchment-50);border-radius:12px;padding:11px 16px;display:flex;align-items:center;gap:10px;border:1px solid rgba(233,196,76,0.35);">
+            <span style="font-size:18px;">🔊</span>
+            <div style="font-size:12.5px;"><strong style="color:var(--lemon-soft);">原生 Web Audio 音效</strong>：免外部音檔依賴，完整靜音容錯</div>
+          </div>
+          <div style="background:var(--navy);color:var(--parchment-50);border-radius:12px;padding:11px 16px;display:flex;align-items:center;gap:10px;border:1px solid rgba(233,196,76,0.35);">
+            <span style="font-size:18px;">🎓</span>
+            <div style="font-size:12.5px;"><strong style="color:var(--lemon-soft);">內建期末 Demo 輔助</strong>：一鍵填入正確值、一鍵切換 6 結局</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SLIDE 04 : 三、過程 (1/4) — 規格驅動開發與系統架構
+         ================================================================ -->
+    <section class="slide" data-title="三、引導過程 (1) 規格驅動與系統架構" data-section="process">
+      <div class="slide-header">
+        <div>
+          <div class="section-pill"><span class="dot"></span>PART III · PROMPTING &amp; ITERATION (1/4)</div>
+          <h2 class="slide-title">三、調整與引導（1）：規格書驅動開發與系統架構設計</h2>
+          <p class="slide-subtitle">Spec-Driven Development · Establishing AGENTS.md &amp; Single State-Machine Architecture</p>
+        </div>
+        <div class="page-tag">04 / 12</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-12" style="flex:1;align-items:stretch;">
+          <!-- Left 5 cols: Prompt Conversation Card -->
+          <div class="col-5" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="prompt-card" style="flex:1;justify-content:space-between;">
+              <div>
+                <div class="prompt-head">
+                  <span class="prompt-role">💬 關鍵引導 Prompt #1：建立專案憲法</span>
+                  <span class="prompt-badge">AGENTS.md</span>
+                </div>
+                <div class="bubble-user" style="margin-top:10px;">
+                  <div class="bubble-label" style="color:var(--caramel-dark);">👤 開發者引導指令</div>
+                  <div>
+                    「先不要直接寫零散程式碼，請先幫我整理一份完整的 <strong>AGENTS.md</strong> 規格書：鎖定 <strong>單一狀態機（4 階段）</strong>、
+                    定義 <strong>10 人份 7 項原料基準與容許誤差</strong>、訂出 <strong>6 種結局的觸發條件與優先順序</strong>，並規定資料與 UI 必須分離、全介面使用繁體中文。」
+                  </div>
+                </div>
+                <div class="bubble-ai" style="margin-top:10px;">
+                  <div class="bubble-label" style="color:var(--navy);">🤖 Antigravity 回應與落地</div>
+                  <div>
+                    產出 11 個章節的 <code style="background:#dde6f3;padding:1px 5px;border-radius:4px;">AGENTS.md</code> 與分步開發計畫
+                    （<code style="background:#dde6f3;padding:1px 5px;border-radius:4px;">2026-11-16 Plan</code>），包含目錄規範、介面契約與交付前自檢表，確保後續多次擴充與 UI 改版都不破壞遊戲邏輯。
+                  </div>
+                </div>
+              </div>
+
+              <div style="background:#faf4e6;border:1px solid #e3d3b1;border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.55;color:#4a3c24;">
+                <strong>💡 為什麼這一步最關鍵？</strong><br />
+                在 AI 協作專案中，先確立<strong>狀態機資料結構與規則邊界</strong>，能大幅降低 AI 遺忘需求、覆蓋既有功能或產生型別衝突的風險。
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 7 cols: System Architecture Diagram -->
+          <div class="col-7" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="shot-frame" style="flex:1;display:flex;flex-direction:column;" data-zoom="../system-architecture.svg" data-caption="藍帶烘焙模擬與智慧協作系統架構圖 (system-architecture.svg)">
+              <div class="shot-topbar">
+                <div class="shot-dots"><span></span><span></span><span></span></div>
+                <div class="shot-caption">system-architecture.svg — 點擊可放大檢視</div>
+              </div>
+              <div style="flex:1;background:#ffffff;display:flex;align-items:center;justify-content:center;padding:12px;">
+                <img src="../system-architecture.svg" alt="藍帶烘焙模擬系統架構圖" style="width:100%;height:100%;object-fit:contain;max-height:360px;" />
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+              <div class="storybook-card" style="padding:10px 12px;border-radius:12px;">
+                <div style="font-size:11px;font-weight:800;color:var(--caramel);">狀態集中管理</div>
+                <div style="font-size:12px;color:var(--navy);font-weight:700;margin-top:2px;">App.tsx 單一狀態機保留全流程數據</div>
+              </div>
+              <div class="storybook-card" style="padding:10px 12px;border-radius:12px;">
+                <div style="font-size:11px;font-weight:800;color:var(--caramel);">資料邏輯分離</div>
+                <div style="font-size:12px;color:var(--navy);font-weight:700;margin-top:2px;">recipeData / endingsData 集中於 constants/</div>
+              </div>
+              <div class="storybook-card" style="padding:10px 12px;border-radius:12px;">
+                <div style="font-size:11px;font-weight:800;color:var(--caramel);">預留擴充接口</div>
+                <div style="font-size:12px;color:var(--navy);font-weight:700;margin-top:2px;">架構同步規劃未來串接 LLM 主廚對話</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SLIDE 05 : 三、過程 (2/4) — 份量換算陷阱與電子秤、Demo 輔助設計
+         ================================================================ -->
+    <section class="slide" data-title="三、引導過程 (2) 換算陷阱與電子秤互動" data-section="process">
+      <div class="slide-header">
+        <div>
+          <div class="section-pill"><span class="dot"></span>PART III · PROMPTING &amp; ITERATION (2/4)</div>
+          <h2 class="slide-title">三、調整與引導（2）：開局不劇透陷阱與電子秤、Demo 模式</h2>
+          <p class="slide-subtitle">Spoiler-Free Conversion Challenge · Precision Scale &amp; Classroom Demo Mode</p>
+        </div>
+        <div class="page-tag">05 / 12</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-12" style="flex:1;align-items:center;">
+          <!-- Left 7 cols: Real Screenshot of Stage 2 Weighing -->
+          <div class="col-7" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="shot-frame" data-zoom="./screenshots/02-stage2-weighing.webp" data-caption="Stage 2 電子秤精準測重：7 項原料切換、麵粉筋度選擇、Tare 歸零與微調砝碼">
+              <div class="shot-topbar">
+                <div class="shot-dots"><span></span><span></span><span></span></div>
+                <div class="shot-caption">實機畫面｜Stage 2 電子秤精準測重（點圖放大）</div>
+              </div>
+              <img src="./screenshots/02-stage2-weighing.webp" alt="Stage 2 電子秤測重畫面" class="shot-img" style="max-height:430px;object-fit:cover;object-position:top;" />
+            </div>
+            <div style="display:flex;gap:10px;font-size:12px;color:var(--ink-muted);justify-content:center;">
+              <span>⚖️ 支援 <strong>-1g / +0.1g / +1g / +10g</strong> 微調砝碼</span>
+              <span>·</span>
+              <span>🌾 麵粉額外考驗 <strong>低筋 / 中筋 / 高筋</strong> 選擇</span>
+            </div>
+          </div>
+
+          <!-- Right 5 cols: Two Prompt Cards -->
+          <div class="col-5" style="display:flex;flex-direction:column;gap:13px;">
+            <div class="prompt-card">
+              <div class="prompt-head">
+                <span class="prompt-role">💬 調整 Prompt #2：保留驚喜不劇透</span>
+                <span class="prompt-badge">玩法調整</span>
+              </div>
+              <div class="bubble-user">
+                <div class="bubble-label" style="color:var(--caramel-dark);">👤 開發者調整指示</div>
+                <div>
+                  「Stage 1 跟電子秤畫面<strong>千萬不要直接提示換算後的克數或警告玩家要除以 10</strong>！要讓玩家自然看 10 人份食譜去秤重，沒換算才會在結局意外觸發豬豬彩蛋！」
+                </div>
+              </div>
+              <div class="bubble-ai">
+                <div class="bubble-label" style="color:var(--navy);">🤖 Antigravity 實作調整</div>
+                <div>
+                  將「開局無劇透原則」寫入驗收規範，並在 <code style="background:#dde6f3;padding:1px 4px;border-radius:4px;">evaluateEnding.ts</code> 設為最高優先級判定（選 &lt;10 人份且 ≥3 項主料落於 10 人份 ±20% 即觸發 🐷）。
+                </div>
+              </div>
+            </div>
+
+            <div class="prompt-card">
+              <div class="prompt-head">
+                <span class="prompt-role">💬 調整 Prompt #3：期末報告 Demo 選單</span>
+                <span class="prompt-badge">展示優化</span>
+              </div>
+              <div class="bubble-user">
+                <div class="bubble-label" style="color:var(--caramel-dark);">👤 開發者引導指令</div>
+                <div>
+                  「為了方便課堂發表，請在頂部導覽列常駐<strong>Demo 輔助選單</strong>：一鍵幫我填入目前人數的精準換算克數，也能一鍵跳轉預覽全部 6 種結局。」
+                </div>
+              </div>
+              <div class="bubble-ai">
+                <div class="bubble-label" style="color:var(--navy);">🤖 Antigravity 實作調整</div>
+                <div>
+                  於 <code style="background:#dde6f3;padding:1px 4px;border-radius:4px;">TopNavbar.tsx</code> 加入下拉快速選單，並撰寫 <code style="background:#dde6f3;padding:1px 4px;border-radius:4px;">getMockEvaluationForEnding()</code> 同步產出對應科學診斷報告。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SLIDE 06 : 三、過程 (3/4) — 科學小遊戲、音效合成與複合評判演算法
+         ================================================================ -->
+    <section class="slide" data-title="三、引導過程 (3) 科學小遊戲與評判引擎" data-section="process">
+      <div class="slide-header">
+        <div>
+          <div class="section-pill"><span class="dot"></span>PART III · PROMPTING &amp; ITERATION (3/4)</div>
+          <h2 class="slide-title">三、調整與引導（3）：物理小遊戲、合成音效與複合失誤演算法</h2>
+          <p class="slide-subtitle">Baking Physics Minigames · Severity Scoring Engine &amp; Zero-Dependency Web Audio</p>
+        </div>
+        <div class="page-tag">06 / 12</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-12" style="flex:1;align-items:stretch;">
+          <!-- Left 6 cols: Two stacked real screenshots -->
+          <div class="col-6" style="display:flex;flex-direction:column;gap:14px;">
+            <div class="shot-frame" style="flex:1;display:flex;flex-direction:column;" data-zoom="./screenshots/05-stage3-sift.webp" data-caption="Step 3-3 粉類過篩與 J 字切拌：記錄切拌次數，超過 24 次將出筋裂開">
+              <div class="shot-topbar">
+                <div class="shot-dots"><span></span><span></span><span></span></div>
+                <div class="shot-caption">Step 3-3 黃銅過篩與 J 字切拌（防出筋機制）</div>
+              </div>
+              <img src="./screenshots/05-stage3-sift.webp" alt="Step 3-3 過篩切拌" class="shot-img" style="flex:1;object-fit:cover;object-position:top;max-height:220px;" />
+            </div>
+
+            <div class="shot-frame" style="flex:1;display:flex;flex-direction:column;" data-zoom="./screenshots/07-stage3-oven.webp" data-caption="Step 3-5 烤箱預熱與火候溫控：控制是否預熱 180°C、溫度與烘烤時間">
+              <div class="shot-topbar">
+                <div class="shot-dots"><span></span><span></span><span></span></div>
+                <div class="shot-caption">Step 3-5 烤箱預熱 180°C 與火候溫控</div>
+              </div>
+              <img src="./screenshots/07-stage3-oven.webp" alt="Step 3-5 烤箱溫控" class="shot-img" style="flex:1;object-fit:cover;object-position:top;max-height:220px;" />
+            </div>
+          </div>
+
+          <!-- Right 6 cols: Prompt Cards & Algorithm Logic -->
+          <div class="col-6" style="display:flex;flex-direction:column;gap:13px;">
+            <div class="prompt-card">
+              <div class="prompt-head">
+                <span class="prompt-role">💬 引導 Prompt #4：複合失誤權重評判</span>
+                <span class="prompt-badge">evaluateEnding.ts</span>
+              </div>
+              <div class="bubble-user">
+                <div class="bubble-label" style="color:var(--caramel-dark);">👤 開發者引導指令</div>
+                <div>
+                  「玩家可能同時犯多個錯（例如糖放太多又沒抹平烤盤）。請設計<strong>嚴重度加權分數（severityScore）</strong>決定最顯著的主結局，同時在下方的診斷報告裡<strong>保留每一個步驟的成功與失誤科學解析</strong>。」
+                </div>
+              </div>
+              <div class="bubble-ai">
+                <div class="bubble-label" style="color:var(--navy);">🤖 Antigravity 邏輯設計</div>
+                <div>
+                  實作 450+ 行科學評判引擎，覆蓋 7 項原料精度、麵粉筋度、打發升溫、切拌次數、鋪紙平整與烤箱預熱共 <strong>14 項診斷指標</strong>，每項皆附物理化學原理解說。
+                </div>
+              </div>
+            </div>
+
+            <div class="prompt-card">
+              <div class="prompt-head">
+                <span class="prompt-role">💬 調整 Prompt #5：零外部依賴音效保護</span>
+                <span class="prompt-badge">soundEffects.ts</span>
+              </div>
+              <div class="bubble-user">
+                <div class="bubble-label" style="color:var(--caramel-dark);">👤 開發者技術要求</div>
+                <div>
+                  「不想為了音效去載一堆外部 MP3 造成部署破圖或載入失敗，請改用原生 <strong>Web Audio API</strong> 合成電子秤嗶聲、打發與成功音效，並加上容錯避免瀏覽器擋音訊時畫面當掉。」
+                </div>
+              </div>
+              <div class="bubble-ai">
+                <div class="bubble-label" style="color:var(--navy);">🤖 Antigravity 實作成果</div>
+                <div>
+                  以正弦波／三角波即時合成 Tare 歸零雙音、攪拌與出爐和弦，全函式包覆 <code style="background:#dde6f3;padding:1px 4px;border-radius:4px;">try / catch</code> 與頂部一鍵靜音開關。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SLIDE 07 : 三、過程 (4/4) — 法式水彩繪本風 UI 全面升級
+         ================================================================ -->
+    <section class="slide" data-title="三、引導過程 (4) 法式水彩繪本風 UI 升級" data-section="process">
+      <div class="slide-header">
+        <div>
+          <div class="section-pill"><span class="dot"></span>PART III · PROMPTING &amp; ITERATION (4/4)</div>
+          <h2 class="slide-title">三、調整與引導（4）：從初版向量介面升級為「法式水彩繪本風」</h2>
+          <p class="slide-subtitle">Visual Evolution · Storybook Watercolor Art Direction &amp; HTML5 Canvas Particle FX</p>
+        </div>
+        <div class="page-tag">07 / 12</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-12" style="flex:1;align-items:stretch;">
+          <!-- Left 6 cols: Prompt Card + Visual System Tokens -->
+          <div class="col-6" style="display:flex;flex-direction:column;gap:13px;">
+            <div class="prompt-card">
+              <div class="prompt-head">
+                <span class="prompt-role">💬 關鍵升級 Prompt #6：精裝食譜書視覺改造</span>
+                <span class="prompt-badge">2026-12-18 Spec</span>
+              </div>
+              <div class="bubble-user">
+                <div class="bubble-label" style="color:var(--caramel-dark);">👤 開發者視覺升級指令</div>
+                <div>
+                  「初版的純 SVG 卡片太像一般網頁表單，想升級成<strong>法式藍帶精裝食譜書 × 手作水彩繪本風</strong>！請先擬定設計規格、統一美術 Prompt 生成所有食材與結局水彩插圖，再加上細緻的粒子氛圍特效，但不能破壞原本任何功能。」
+                </div>
+              </div>
+              <div class="bubble-ai">
+                <div class="bubble-label" style="color:var(--navy);">🤖 Antigravity 升級落地</div>
+                <div>
+                  1. 生成 13 張統一色調 <code style="background:#dde6f3;padding:1px 4px;border-radius:4px;">#FFFDF7</code> 水彩 WebP 插畫並實作圖片載入失敗自動降級回 SVG。<br />
+                  2. 新增純原生 HTML5 <code style="background:#dde6f3;padding:1px 4px;border-radius:4px;">&lt;StorybookCanvasFx /&gt;</code>（6 種動態粒子：奶油光暈、落粉細雪、烤箱蒸氣、慶祝金粉、焦煙）。<br />
+                  3. 導入暖水彩紙肌理、雙線燙金邊框與藍帶蠟封章視覺語言。
+                </div>
+              </div>
+            </div>
+
+            <!-- Palette & Typography Swatch Card -->
+            <div class="storybook-card" style="padding:14px 16px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;">
+              <div style="font-size:12px;font-weight:800;color:var(--navy);letter-spacing:.05em;">🎨 專案視覺設計系統（本簡報亦完整沿用）</div>
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
+                <div style="text-align:center;">
+                  <div style="height:30px;border-radius:8px;background:#f9f4e8;border:1px solid #d5c199;"></div>
+                  <div style="font-size:11px;font-weight:800;margin-top:4px;color:var(--navy);">暖水彩底紙</div>
+                  <div style="font-size:10px;color:var(--ink-muted);">#F9F4E8</div>
+                </div>
+                <div style="text-align:center;">
+                  <div style="height:30px;border-radius:8px;background:#14213d;"></div>
+                  <div style="font-size:11px;font-weight:800;margin-top:4px;color:var(--navy);">藍帶普魯士藍</div>
+                  <div style="font-size:10px;color:var(--ink-muted);">#14213D</div>
+                </div>
+                <div style="text-align:center;">
+                  <div style="height:30px;border-radius:8px;background:#e9c44c;"></div>
+                  <div style="font-size:11px;font-weight:800;margin-top:4px;color:var(--navy);">檸檬香草金</div>
+                  <div style="font-size:10px;color:var(--ink-muted);">#E9C44C</div>
+                </div>
+                <div style="text-align:center;">
+                  <div style="height:30px;border-radius:8px;background:#a65a2e;"></div>
+                  <div style="font-size:11px;font-weight:800;margin-top:4px;color:var(--navy);">焦糖肉桂棕</div>
+                  <div style="font-size:10px;color:var(--ink-muted);">#A65A2E</div>
+                </div>
+              </div>
+              <div style="font-size:11.5px;color:var(--ink-muted);display:flex;justify-content:space-between;border-top:1px dashed #e2d3b3;padding-top:7px;">
+                <span>標題字體：<strong style="color:var(--navy);">Noto Serif TC</strong></span>
+                <span>法文斜體：<strong class="font-french" style="font-style:italic;color:var(--caramel);">Cormorant Garamond</strong></span>
+                <span>內文數據：<strong style="color:var(--navy);">Nunito</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 6 cols: Upgraded Hero Screenshot -->
+          <div class="col-6" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="shot-frame" style="flex:1;display:flex;flex-direction:column;" data-zoom="./screenshots/01-stage1-intro.webp" data-caption="升級後的法式水彩繪本風主頁：精裝扉頁、裱框主視覺、7 項食材水彩圖鑑">
+              <div class="shot-topbar">
+                <div class="shot-dots"><span></span><span></span><span></span></div>
+                <div class="shot-caption">升級完成｜法式水彩繪本風主頁（點圖放大）</div>
+              </div>
+              <img src="./screenshots/01-stage1-intro.webp" alt="法式水彩繪本風主頁" class="shot-img" style="flex:1;object-fit:contain;background:#f9f4e8;" />
+            </div>
+            <div style="background:var(--sage-bg);border:1px solid #b7dfc9;border-radius:10px;padding:9px 14px;font-size:12px;color:var(--sage);font-weight:700;text-align:center;">
+              ✓ 升級後通過 TypeScript 嚴格編譯檢查（0 Errors），完整保留既有遊戲流程與 Demo 快捷選單
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SLIDE 08 : 四、最終成果 (1/4) — 完整遊玩流程：閱讀食譜 ➔ 精準秤重
+         ================================================================ -->
+    <section class="slide" data-title="四、最終成果 (1) 食譜扉頁與電子秤" data-section="result">
+      <div class="slide-header">
+        <div>
+          <div class="section-pill"><span class="dot"></span>PART IV · FINAL DELIVERABLES (1/4)</div>
+          <h2 class="slide-title">四、專案最終成果（1）：精裝食譜閱讀與電子秤測重關卡</h2>
+          <p class="slide-subtitle">Stage 1 Recipe Introduction &amp; Stage 2 Precision Weighing Workbench</p>
+        </div>
+        <div class="page-tag">08 / 12</div>
+      </div>
+
+      <div class="slide-body" style="gap:16px;">
+        <div class="grid-2" style="flex:1;align-items:stretch;">
+          <div class="shot-frame" style="display:flex;flex-direction:column;" data-zoom="./screenshots/01-stage1-intro.webp" data-caption="Stage 1：藍帶 10 人份標準食譜圖鑑與目標人數設定（1 / 2 / 5 / 10 人份）">
+            <div class="shot-topbar">
+              <div class="shot-dots"><span></span><span></span><span></span></div>
+              <div class="shot-caption">Stage 1｜主廚標準食譜（10 人份）與人數設定</div>
+            </div>
+            <img src="./screenshots/01-stage1-intro.webp" alt="Stage 1 截圖" class="shot-img" style="flex:1;object-fit:cover;object-position:top;max-height:360px;" />
+            <div style="padding:11px 14px;background:#fffdf7;border-top:1px solid #e5d8bc;font-size:12.5px;color:#3f4858;">
+              <strong style="color:var(--navy);">精裝食譜扉頁</strong>：呈現 7 項手繪水彩原料基準與四大完美秘訣，玩家可自選 1、2、5、10 人份踏入工坊。
+            </div>
+          </div>
+
+          <div class="shot-frame" style="display:flex;flex-direction:column;" data-zoom="./screenshots/02-stage2-weighing.webp" data-caption="Stage 2：電子秤精準測重工作台，含微調砝碼、歸零 Tare 與低/中/高筋選擇">
+            <div class="shot-topbar">
+              <div class="shot-dots"><span></span><span></span><span></span></div>
+              <div class="shot-caption">Stage 2｜電子秤精準測重與麵粉筋度選擇</div>
+            </div>
+            <img src="./screenshots/02-stage2-weighing.webp" alt="Stage 2 截圖" class="shot-img" style="flex:1;object-fit:cover;object-position:top;max-height:360px;" />
+            <div style="padding:11px 14px;background:#fffdf7;border-top:1px solid #e5d8bc;font-size:12.5px;color:#3f4858;">
+              <strong style="color:var(--navy);">高精度電子秤</strong>：自由切換 7 種食材秤重並選擇低/中/高筋麵粉，即時考驗玩家是否記得依目標人數比例除算。
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Stage Pipeline Bar -->
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;">
+          <div class="storybook-card" style="padding:10px 14px;border-radius:12px;display:flex;align-items:center;gap:10px;">
+            <span class="wax-seal" style="width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex-shrink:0;">1</span>
+            <div><div style="font-size:12.5px;font-weight:800;color:var(--navy);">食譜閱讀</div><div style="font-size:11px;color:var(--ink-muted);">10 人份基準・自訂人數</div></div>
+          </div>
+          <div class="storybook-card" style="padding:10px 14px;border-radius:12px;display:flex;align-items:center;gap:10px;">
+            <span class="wax-seal" style="width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex-shrink:0;">2</span>
+            <div><div style="font-size:12.5px;font-weight:800;color:var(--navy);">精準秤重</div><div style="font-size:11px;color:var(--ink-muted);">7 項原料・麵粉筋度</div></div>
+          </div>
+          <div class="storybook-card" style="padding:10px 14px;border-radius:12px;display:flex;align-items:center;gap:10px;">
+            <span class="wax-seal" style="width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex-shrink:0;">3</span>
+            <div><div style="font-size:12.5px;font-weight:800;color:var(--navy);">製作烘烤</div><div style="font-size:11px;color:var(--ink-muted);">5 款線性物理小遊戲</div></div>
+          </div>
+          <div class="storybook-card" style="padding:10px 14px;border-radius:12px;display:flex;align-items:center;gap:10px;">
+            <span class="wax-seal" style="width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex-shrink:0;">4</span>
+            <div><div style="font-size:12.5px;font-weight:800;color:var(--navy);">主廚診斷</div><div style="font-size:11px;color:var(--ink-muted);">6 大結局・14 項報告</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SLIDE 09 : 四、最終成果 (2/4) — 五大線性烘焙互動小遊戲實機展示
+         ================================================================ -->
+    <section class="slide" data-title="四、最終成果 (2) 五大烘焙互動小遊戲" data-section="result">
+      <div class="slide-header">
+        <div>
+          <div class="section-pill"><span class="dot"></span>PART IV · FINAL DELIVERABLES (2/4)</div>
+          <h2 class="slide-title">四、專案最終成果（2）：五大線性烘焙互動小遊戲（Step 3-1 ~ 3-5）</h2>
+          <p class="slide-subtitle">Interactive Patisserie Workbench · Click Any Card to Zoom Full-Screen</p>
+        </div>
+        <div class="page-tag">09 / 12</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="minigame-grid">
+          <!-- Row 1: 3 cards (span 2 each) -->
+          <div class="mg-card mg-span-2" data-zoom="./screenshots/03-stage3-butter.webp" data-caption="Step 3-1 隔水融化奶油：維持 40~55°C 溫熱液態，避免過熱焦化">
+            <div class="mg-thumb"><img src="./screenshots/03-stage3-butter.webp" alt="Step 3-1 融化奶油" /></div>
+            <div class="mg-meta">
+              <div>
+                <div style="font-size:12.5px;font-weight:800;color:var(--navy);">3-1 溫水融化奶油</div>
+                <div style="font-size:10.5px;color:var(--ink-muted);">控溫 40~55°C 乳化最佳態</div>
+              </div>
+              <span class="prompt-badge">Butter</span>
+            </div>
+          </div>
+
+          <div class="mg-card mg-span-2" data-zoom="./screenshots/04-stage3-whisk.webp" data-caption="Step 3-2 隔溫水全蛋打發：點擊打發至緞帶狀並監控升溫速度">
+            <div class="mg-thumb"><img src="./screenshots/04-stage3-whisk.webp" alt="Step 3-2 全蛋打發" /></div>
+            <div class="mg-meta">
+              <div>
+                <div style="font-size:12.5px;font-weight:800;color:var(--navy);">3-2 隔水全蛋打發</div>
+                <div style="font-size:10.5px;color:var(--ink-muted);">連續攪打＋升溫速度控管</div>
+              </div>
+              <span class="prompt-badge">Whisk</span>
+            </div>
+          </div>
+
+          <div class="mg-card mg-span-2" data-zoom="./screenshots/05-stage3-sift.webp" data-caption="Step 3-3 粉類過篩與 J 字切拌：落粉粒子特效＋切拌次數防出筋">
+            <div class="mg-thumb"><img src="./screenshots/05-stage3-sift.webp" alt="Step 3-3 過篩切拌" /></div>
+            <div class="mg-meta">
+              <div>
+                <div style="font-size:12.5px;font-weight:800;color:var(--navy);">3-3 過篩與 J 字切拌</div>
+                <div style="font-size:10.5px;color:var(--ink-muted);">細雪落粉＋12~16 次理想切拌</div>
+              </div>
+              <span class="prompt-badge">Sift &amp; Fold</span>
+            </div>
+          </div>
+
+          <!-- Row 2: 2 cards (span 3 each) -->
+          <div class="mg-card mg-span-3" data-zoom="./screenshots/06-stage3-pan.webp" data-caption="Step 3-4 模具鋪紙與刮刀抹平：檢驗抗沾烘焙紙與表面平整度">
+            <div class="mg-thumb"><img src="./screenshots/06-stage3-pan.webp" alt="Step 3-4 模具抹平" /></div>
+            <div class="mg-meta">
+              <div>
+                <div style="font-size:13px;font-weight:800;color:var(--navy);">3-4 模具鋪紙與曲柄刮刀抹平</div>
+                <div style="font-size:11px;color:var(--ink-muted);">鋪設抗沾烘焙紙並調整表面平整度，防止出爐高低歪斜</div>
+              </div>
+              <span class="prompt-badge">Pan Level</span>
+            </div>
+          </div>
+
+          <div class="mg-card mg-span-3" data-zoom="./screenshots/07-stage3-oven.webp" data-caption="Step 3-5 烤箱預熱與火候溫控：設定 180°C 預熱、溫度與 25~30 分鐘烘烤">
+            <div class="mg-thumb"><img src="./screenshots/07-stage3-oven.webp" alt="Step 3-5 烤箱溫控" /></div>
+            <div class="mg-meta">
+              <div>
+                <div style="font-size:13px;font-weight:800;color:var(--navy);">3-5 烤箱預熱與火候溫控</div>
+                <div style="font-size:11px;color:var(--ink-muted);">180°C 預熱開關、溫度與時間滑桿，即時預覽烤箱狀態</div>
+              </div>
+              <span class="prompt-badge">Oven 180°C</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SLIDE 10 : 四、最終成果 (3/4) — 六大水彩多重結局圖鑑
+         ================================================================ -->
+    <section class="slide" data-title="四、最終成果 (3) 六大水彩多重結局圖鑑" data-section="result">
+      <div class="slide-header">
+        <div>
+          <div class="section-pill"><span class="dot"></span>PART IV · FINAL DELIVERABLES (3/4)</div>
+          <h2 class="slide-title">四、專案最終成果（3）：六大法式水彩多重結局圖鑑</h2>
+          <p class="slide-subtitle">Six Unique Endings · Each Driven by Real Baking Chemistry &amp; Ratio Calculations</p>
+        </div>
+        <div class="page-tag">10 / 12</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="endings-grid">
+          <!-- 1. Perfect -->
+          <div class="ending-card featured">
+            <div class="ending-art">
+              <img src="../assets/images/ending-perfect.webp" alt="藍帶完美蛋糕" class="watercolor-art" />
+            </div>
+            <div>
+              <span class="prompt-badge" style="background:var(--navy);color:var(--lemon-soft);border-color:var(--lemon);">👑 法式藍帶金獎</span>
+              <h3 class="font-serif-tc" style="font-size:16px;font-weight:900;color:var(--navy);margin:6px 0 4px;">極致完美檸檬海綿蛋糕</h3>
+              <p style="font-size:11.8px;line-height:1.5;color:#465061;">
+                <strong>觸發條件</strong>：全原料依人數精準換算，低筋麵粉、控溫打發、適度切拌、180°C 預熱烘烤全數達標。
+              </p>
+            </div>
+          </div>
+
+          <!-- 2. Piggy -->
+          <div class="ending-card">
+            <div class="ending-art">
+              <img src="../assets/images/ending-piggy.webp" alt="吃成豬豬結局" class="watercolor-art" />
+            </div>
+            <div>
+              <span class="prompt-badge" style="background:#fde8ef;color:#9d174d;border-color:#f4b6cc;">🐷 最高優先搞笑彩蛋</span>
+              <h3 class="font-serif-tc" style="font-size:16px;font-weight:900;color:var(--navy);margin:6px 0 4px;">吃成豬豬！大胃王派對</h3>
+              <p style="font-size:11.8px;line-height:1.5;color:#465061;">
+                <strong>觸發條件</strong>：目標人數 &lt; 10 人份，卻有 ≥3 項主料直接照抄 10 人份原食譜克數，麵糊暴走！
+              </p>
+            </div>
+          </div>
+
+          <!-- 3. Cracked -->
+          <div class="ending-card">
+            <div class="ending-art">
+              <img src="../assets/images/ending-cracked.webp" alt="表面裂開結局" class="watercolor-art" />
+            </div>
+            <div>
+              <span class="prompt-badge">💥 麵筋失控 / 結構失敗</span>
+              <h3 class="font-serif-tc" style="font-size:16px;font-weight:900;color:var(--navy);margin:6px 0 4px;">大峽谷爆裂火山蛋糕</h3>
+              <p style="font-size:11.8px;line-height:1.5;color:#465061;">
+                <strong>觸發條件</strong>：誤選中/高筋麵粉、麵粉過量、切拌超過 24 次出筋，或烤溫過高撕裂表皮。
+              </p>
+            </div>
+          </div>
+
+          <!-- 4. Dark Edges -->
+          <div class="ending-card">
+            <div class="ending-art">
+              <img src="../assets/images/ending-darkEdges.webp" alt="邊緣焦黑結局" class="watercolor-art" />
+            </div>
+            <div>
+              <span class="prompt-badge">🔥 溫度超標 / 焦糖過度</span>
+              <h3 class="font-serif-tc" style="font-size:16px;font-weight:900;color:var(--navy);margin:6px 0 4px;">黑森林邊界焦黑蛋糕</h3>
+              <p style="font-size:11.8px;line-height:1.5;color:#465061;">
+                <strong>觸發條件</strong>：白糖超量 (+20% 以上) 加速焦糖化與梅納反應，或烤箱溫度高於 195°C。
+              </p>
+            </div>
+          </div>
+
+          <!-- 5. Dense Dry -->
+          <div class="ending-card">
+            <div class="ending-art">
+              <img src="../assets/images/ending-denseDry.webp" alt="組織乾硬結局" class="watercolor-art" />
+            </div>
+            <div>
+              <span class="prompt-badge">🧱 消泡失誤 / 組織乾硬</span>
+              <h3 class="font-serif-tc" style="font-size:16px;font-weight:900;color:var(--navy);margin:6px 0 4px;">檸檬水泥磚乾硬蛋糕</h3>
+              <p style="font-size:11.8px;line-height:1.5;color:#465061;">
+                <strong>觸發條件</strong>：全蛋升溫過快蛋白質熟化消泡、糖量失衡，或低溫 (&lt;165°C) 長時間烤乾水分。
+              </p>
+            </div>
+          </div>
+
+          <!-- 6. Uneven -->
+          <div class="ending-card">
+            <div class="ending-art">
+              <img src="../assets/images/ending-uneven.webp" alt="形狀歪斜結局" class="watercolor-art" />
+            </div>
+            <div>
+              <span class="prompt-badge">📐 平整失誤 / 歪斜受熱</span>
+              <h3 class="font-serif-tc" style="font-size:16px;font-weight:900;color:var(--navy);margin:6px 0 4px;">比薩斜塔失衡蛋糕</h3>
+              <p style="font-size:11.8px;line-height:1.5;color:#465061;">
+                <strong>觸發條件</strong>：入模未用刮刀抹平、未提前預熱 180°C 或烘烤時間偏離標準導致受熱膨脹不均。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SLIDE 11 : 四、最終成果 (4/4) — 藍帶主廚科學診斷與 Demo 輔助
+         ================================================================ -->
+    <section class="slide" data-title="四、最終成果 (4) 科學診斷報告與 Demo 模式" data-section="result">
+      <div class="slide-header">
+        <div>
+          <div class="section-pill"><span class="dot"></span>PART IV · FINAL DELIVERABLES (4/4)</div>
+          <h2 class="slide-title">四、專案最終成果（4）：全步驟科學診斷報告與 Demo 快速展示</h2>
+          <p class="slide-subtitle">Detailed Chef Diagnostics · Instant Ending Preview &amp; Ratio Feedback</p>
+        </div>
+        <div class="page-tag">11 / 12</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-12" style="flex:1;align-items:stretch;">
+          <!-- Left 7 cols: Perfect Ending Real Screen -->
+          <div class="col-7" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="shot-frame" style="flex:1;display:flex;flex-direction:column;" data-zoom="./screenshots/08-stage4-perfect.webp" data-caption="Stage 4 藍帶完美結局：裱框水彩畫作＋慶祝金粉粒子＋藍帶主廚講評">
+              <div class="shot-topbar">
+                <div class="shot-dots"><span></span><span></span><span></span></div>
+                <div class="shot-caption">實機畫面｜👑 藍帶最高榮譽完美結局（點圖放大）</div>
+              </div>
+              <img src="./screenshots/08-stage4-perfect.webp" alt="完美結局畫面" class="shot-img" style="flex:1;object-fit:cover;object-position:top;max-height:390px;" />
+            </div>
+
+            <div class="storybook-card" style="padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+              <div style="font-size:12.5px;color:#3d4656;">
+                <strong style="color:var(--navy);">🎓 課堂展示友善設計</strong>：右上角 <code style="background:#f3ebd8;padding:1px 6px;border-radius:4px;">Demo 輔助</code> 選單可一鍵切換 6 種結局，無須重頭操作即可檢閱全部科學診斷。
+              </div>
+              <button class="nav-btn" style="background:var(--navy);color:var(--lemon-soft);white-space:nowrap;padding:6px 12px;" data-zoom="./screenshots/11-demo-menu.webp" data-caption="頂部 Demo 輔助選單：一鍵填入精準換算克數、一鍵直達 6 大結局">
+                查看 Demo 選單截圖
+              </button>
+            </div>
+          </div>
+
+          <!-- Right 5 cols: Piggy Ending + Diagnostics Report -->
+          <div class="col-5" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="shot-frame" style="flex:1;display:flex;flex-direction:column;" data-zoom="./screenshots/10-stage4-piggy.webp" data-caption="隱藏彩蛋結局：選 1 人份卻照抄 10 人份克數觸發「吃成豬豬」">
+              <div class="shot-topbar">
+                <div class="shot-dots"><span></span><span></span><span></span></div>
+                <div class="shot-caption">彩蛋實機｜🐷 吃成豬豬（忘記除算觸發）</div>
+              </div>
+              <img src="./screenshots/10-stage4-piggy.webp" alt="吃成豬豬結局畫面" class="shot-img" style="flex:1;object-fit:cover;object-position:top;max-height:215px;" />
+            </div>
+
+            <div class="shot-frame" style="flex:1;display:flex;flex-direction:column;" data-zoom="./screenshots/09-stage4-diagnostics.webp" data-caption="全步驟藍帶科學診斷報告：逐一列出 14 項指標的表現與烘焙物化原理">
+              <div class="shot-topbar">
+                <div class="shot-dots"><span></span><span></span><span></span></div>
+                <div class="shot-caption">全步驟藍帶科學診斷報告（14 項指標）</div>
+              </div>
+              <img src="./screenshots/09-stage4-diagnostics.webp" alt="科學診斷報告" class="shot-img" style="flex:1;object-fit:cover;object-position:top;max-height:215px;" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SLIDE 12 : 結尾頁 — 技術總結、線上展示與預留 YouTube 連結
+         ================================================================ -->
+    <section class="slide" data-title="結尾｜線上展示與技術總結" data-section="finale">
+      <div class="slide-header">
+        <div>
+          <div class="section-pill"><span class="dot"></span>CONCLUSION &amp; LIVE LINKS</div>
+          <h2 class="slide-title">專案總結與線上體驗連結</h2>
+          <p class="slide-subtitle">Merci beaucoup · Live Deployment on GitHub Pages &amp; Future Roadmap</p>
+        </div>
+        <div class="page-tag">12 / 12</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-12" style="flex:1;align-items:stretch;">
+          <!-- Left 7 cols: Tech stack & reflections -->
+          <div class="col-7" style="display:flex;flex-direction:column;gap:14px;">
+            <div class="storybook-card" style="padding:18px 22px;">
+              <h3 class="font-serif-tc" style="font-size:17px;font-weight:900;color:var(--navy);margin-bottom:10px;">🛠️ 專案技術架構總覽</h3>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <span class="prompt-badge" style="font-size:12px;padding:5px 11px;">React 18 + Vite</span>
+                <span class="prompt-badge" style="font-size:12px;padding:5px 11px;">TypeScript 嚴格型別</span>
+                <span class="prompt-badge" style="font-size:12px;padding:5px 11px;">Tailwind CSS</span>
+                <span class="prompt-badge" style="font-size:12px;padding:5px 11px;">HTML5 Canvas 粒子</span>
+                <span class="prompt-badge" style="font-size:12px;padding:5px 11px;">Web Audio API 合成音效</span>
+                <span class="prompt-badge" style="font-size:12px;padding:5px 11px;">WebP 水彩繪本插圖</span>
+                <span class="prompt-badge" style="font-size:12px;padding:5px 11px;">GitHub Actions CI/CD</span>
+              </div>
+            </div>
+
+            <div class="storybook-card" style="padding:18px 22px;flex:1;display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <h3 class="font-serif-tc" style="font-size:17px;font-weight:900;color:var(--navy);margin-bottom:8px;">✨ AI 協作開發心得與未來展望</h3>
+                <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;font-size:13.5px;line-height:1.58;color:#3d4656;">
+                  <li><strong style="color:var(--navy);">1. 規格先行讓 AI 更可控</strong>：透過 <code style="background:#f3ebd8;padding:1px 5px;border-radius:4px;">AGENTS.md</code> 鎖定狀態機與驗收準則，大幅減少反覆溝通與功能回歸。</li>
+                  <li><strong style="color:var(--navy);">2. 單一平台整合程式與美術</strong>：在 Google Antigravity 同步完成互動邏輯與法式水彩繪本插圖，兼顧技術深度與美感完成度。</li>
+                  <li><strong style="color:var(--navy);">3. 未來擴充方向</strong>：串接即時 LLM 藍帶主廚聊天室（依玩家當下秤重數據提供客製化補救建議）與更多法式甜點關卡。</li>
+                </ul>
+              </div>
+              <div style="border-top:1px dashed #e2d3b3;padding-top:10px;display:flex;align-items:center;justify-content:space-between;">
+                <span class="font-french" style="font-style:italic;font-size:18px;color:var(--caramel-dark);font-weight:700;">Merci beaucoup pour votre attention !</span>
+                <span style="font-size:13px;font-weight:800;color:var(--navy);">資管四乙 112306006 林亮吟</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 5 cols: Live Links Showcase Card -->
+          <div class="col-5">
+            <div class="storybook-card" style="height:100%;padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;border-color:#c4921c;">
+              <div class="watercolor-frame" style="width:170px;height:170px;padding:10px;display:flex;align-items:center;justify-content:center;">
+                <img src="../assets/images/ending-perfect.webp" alt="藍帶完美檸檬海綿蛋糕" class="watercolor-art" style="width:142px;height:142px;object-fit:contain;" />
+              </div>
+
+              <div>
+                <div class="font-serif-tc" style="font-size:20px;font-weight:900;color:var(--navy);">立即體驗藍帶烘焙工坊</div>
+                <div style="font-size:12px;color:var(--ink-muted);margin-top:4px;">線上網頁遊戲與示範影片連結</div>
+              </div>
+
+              <div style="width:100%;display:flex;flex-direction:column;gap:11px;">
+                <a class="btn-gold" style="width:100%;padding:12px 16px;" href="https://alpacamymac.github.io/cordon-bleu-lemon-sponge-cake/" target="_blank" rel="noopener">
+                  <span>🌐</span>
+                  <span>開啟 GitHub Pages 線上遊戲</span>
+                </a>
+                <div style="font-size:11px;color:var(--ink-muted);word-break:break-all;background:#f7f0e0;padding:6px 10px;border-radius:8px;border:1px solid #e3d3b1;">
+                  https://alpacamymac.github.io/cordon-bleu-lemon-sponge-cake/
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;">
+                  <a class="btn-youtube-slot linked js-youtube-link-1" style="width:100%;padding:11px 10px;font-size:13px;" href="https://youtu.be/FvC0-wbeE0o?si=dKunDQHFtijvCsDI" target="_blank" rel="noopener">
+                    <span>▶</span>
+                    <span class="js-youtube-label-1">YouTube 展示影片 ①</span>
+                  </a>
+                  <a class="btn-youtube-slot linked js-youtube-link-2" style="width:100%;padding:11px 10px;font-size:13px;" href="https://youtu.be/hpF5Udsle-w?si=_ZbQ7ysSxxeSU2Ey" target="_blank" rel="noopener">
+                    <span>▶</span>
+                    <span class="js-youtube-label-2">YouTube 展示影片 ②</span>
+                  </a>
+                </div>
+                <div style="font-size:10.5px;color:var(--ink-muted);background:#fff5f5;padding:6px 10px;border-radius:8px;border:1px solid #f2c6c7;line-height:1.5;">
+                  ① youtu.be/FvC0-wbeE0o　｜　② youtu.be/hpF5Udsle-w
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- Floating Bottom Navigation Bar -->
+<div id="nav-bar" aria-label="簡報控制列">
+  <button class="nav-btn" id="btn-prev" title="上一頁 (←)">← 上頁</button>
+  <span id="slide-counter" style="font-weight:800;color:var(--lemon-soft);min-width:52px;text-align:center;">01 / 12</span>
+  <button class="nav-btn" id="btn-next" title="下一頁 (→ / Space)">下頁 →</button>
+
+  <span class="nav-divider"></span>
+
+  <button class="nav-btn sec-jump" data-jump="0">封面</button>
+  <button class="nav-btn sec-jump" data-jump="1">一、模型</button>
+  <button class="nav-btn sec-jump" data-jump="2">二、目的</button>
+  <button class="nav-btn sec-jump" data-jump="3">三、過程</button>
+  <button class="nav-btn sec-jump" data-jump="7">四、成果</button>
+
+  <span class="nav-divider"></span>
+
+  <button class="nav-btn" id="btn-overview" title="總覽全部頁面 (G)">⊞ 總覽</button>
+  <button class="nav-btn" id="btn-fullscreen" title="全螢幕投影 (F)">⛶ 全螢幕</button>
+  <button class="nav-btn" id="btn-print" title="列印或另存 PDF">🖨 PDF</button>
+  <a class="nav-btn" href="../" target="_blank" rel="noopener" style="background:rgba(233,196,76,0.18);color:var(--lemon-soft);border-color:rgba(233,196,76,0.5);">🎮 開啟遊戲</a>
+</div>
+
+<!-- Overview Modal -->
+<div id="overview-modal" role="dialog" aria-label="投影片總覽">
+  <div style="display:flex;align-items:center;justify-content:space-between;color:#fffdf7;">
+    <div>
+      <div class="font-serif-tc" style="font-size:22px;font-weight:900;color:var(--lemon-soft);">投影片總覽（點擊快速跳轉）</div>
+      <div style="font-size:12px;opacity:.75;margin-top:2px;">快捷鍵：← / → 換頁 · F 全螢幕 · G 總覽 · Esc 關閉</div>
+    </div>
+    <button class="nav-btn" id="btn-close-overview" style="padding:7px 16px;font-size:13px;">✕ 關閉 (Esc)</button>
+  </div>
+  <div class="overview-grid" id="overview-grid"></div>
+</div>
+
+<!-- Image Zoom Lightbox -->
+<div id="lightbox" role="dialog" aria-label="截圖放大檢視">
+  <img id="lightbox-img" src="" alt="放大預覽" />
+  <div id="lightbox-caption"></div>
+  <div style="font-size:12px;color:rgba(255,255,255,0.65);">點擊任意處或按 Esc 返回簡報</div>
+</div>
+
+<script>
+  /**
+   * =====================================================================
+   * 🎬 YouTube 影片連結設定區（可直接修改網址或顯示名稱）
+   * =====================================================================
+   */
+  const YOUTUBE_VIDEOS = [
+    {
+      url: 'https://youtu.be/FvC0-wbeE0o?si=dKunDQHFtijvCsDI',
+      label: 'YouTube 展示影片 ①',
+      linkSel: '.js-youtube-link-1',
+      labelSel: '.js-youtube-label-1',
+    },
+    {
+      url: 'https://youtu.be/hpF5Udsle-w?si=_ZbQ7ysSxxeSU2Ey',
+      label: 'YouTube 展示影片 ②',
+      linkSel: '.js-youtube-link-2',
+      labelSel: '.js-youtube-label-2',
+    },
+  ];
+
+  (function initDeck() {
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const stage = document.getElementById('deck-stage');
+    const counter = document.getElementById('slide-counter');
+    const progressLine = document.getElementById('progress-line');
+    const secButtons = Array.from(document.querySelectorAll('.sec-jump'));
+    const overviewModal = document.getElementById('overview-modal');
+    const overviewGrid = document.getElementById('overview-grid');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+
+    let current = 0;
+
+    // Apply YouTube link configuration
+    YOUTUBE_VIDEOS.forEach((v) => {
+      document.querySelectorAll(v.linkSel).forEach((el) => {
+        el.href = v.url;
+        el.classList.add('linked');
+      });
+      document.querySelectorAll(v.labelSel).forEach((el) => {
+        el.textContent = v.label;
+      });
+    });
+
+    // Responsive 16:9 Stage Scaling
+    function scaleStage() {
+      const vw = window.innerWidth - 24;
+      const vh = window.innerHeight - 72;
+      const scale = Math.min(vw / 1280, vh / 720);
+      stage.style.transform = `scale(${Math.max(0.25, scale)})`;
+    }
+    window.addEventListener('resize', scaleStage);
+    scaleStage();
+
+    // Build Overview Grid
+    slides.forEach((s, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'ov-item';
+      btn.innerHTML = `
+        <div style="font-size:11px;font-weight:800;color:var(--caramel);margin-bottom:4px;">SLIDE ${String(idx + 1).padStart(2, '0')}</div>
+        <div class="font-serif-tc" style="font-size:14px;font-weight:900;color:var(--navy);line-height:1.35;">${s.dataset.title || ''}</div>
+      `;
+      btn.addEventListener('click', () => {
+        goTo(idx);
+        overviewModal.classList.remove('open');
+      });
+      overviewGrid.appendChild(btn);
+    });
+
+    function goTo(index) {
+      const clamped = Math.max(0, Math.min(slides.length - 1, index));
+      current = clamped;
+      slides.forEach((s, i) => {
+        s.classList.toggle('active', i === current);
+        s.classList.toggle('prev', i < current);
+      });
+      counter.textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+      progressLine.style.width = `${((current + 1) / slides.length) * 100}%`;
+
+      // Highlight section pill
+      const sec = slides[current].dataset.section;
+      const secMap = { cover: '0', model: '1', purpose: '2', process: '3', result: '7', finale: '7' };
+      secButtons.forEach((b) => b.classList.toggle('active-sec', b.dataset.jump === secMap[sec]));
+
+      // Highlight overview card
+      Array.from(overviewGrid.children).forEach((el, i) => el.classList.toggle('current', i === current));
+
+      // Update hash silently
+      try { history.replaceState(null, '', `#slide-${current + 1}`); } catch {}
+    }
+
+    // Initial slide from URL hash (e.g. #slide-5)
+    const hashMatch = location.hash.match(/slide-(\d+)/);
+    if (hashMatch) {
+      goTo(parseInt(hashMatch[1], 10) - 1);
+    } else {
+      goTo(0);
+    }
+
+    // Controls
+    document.getElementById('btn-prev').addEventListener('click', () => goTo(current - 1));
+    document.getElementById('btn-next').addEventListener('click', () => goTo(current + 1));
+    secButtons.forEach((b) => b.addEventListener('click', () => goTo(parseInt(b.dataset.jump, 10))));
+    document.getElementById('btn-overview').addEventListener('click', () => overviewModal.classList.toggle('open'));
+    document.getElementById('btn-close-overview').addEventListener('click', () => overviewModal.classList.remove('open'));
+    document.getElementById('btn-print').addEventListener('click', () => window.print());
+    document.getElementById('btn-fullscreen').addEventListener('click', () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+    });
+
+    // Lightbox for screenshots & diagrams
+    document.querySelectorAll('[data-zoom]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        lightboxImg.src = el.dataset.zoom;
+        lightboxCaption.textContent = el.dataset.caption || '';
+        lightbox.classList.add('open');
+      });
+    });
+    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+
+    // Keyboard shortcuts
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        lightbox.classList.remove('open');
+        overviewModal.classList.remove('open');
+        return;
+      }
+      if (lightbox.classList.contains('open') || overviewModal.classList.contains('open')) return;
+
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        goTo(current + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        goTo(current - 1);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        goTo(0);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        goTo(slides.length - 1);
+      } else if (e.key === 'g' || e.key === 'G') {
+        overviewModal.classList.toggle('open');
+      } else if (e.key === 'f' || e.key === 'F') {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+        else document.exitFullscreen?.().catch(() => {});
+      }
+    });
+
+    // Touch swipe for mobile/tablet
+    let touchStartX = 0;
+    stage.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    stage.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(dx) > 45) goTo(dx < 0 ? current + 1 : current - 1);
+    }, { passive: true });
+  })();
+</script>
+</body>
+</html>

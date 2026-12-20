@@ -9,7 +9,7 @@ import {
   PlayerWeighingState,
   SubStep,
 } from './types/game.types';
-import { INGREDIENTS_CONFIG, INGREDIENT_ORDER, STANDARD_RECIPE_SERVINGS } from './constants/recipeData';
+import { INGREDIENTS_CONFIG, STANDARD_RECIPE_SERVINGS } from './constants/recipeData';
 import { evaluateEnding } from './utils/evaluateEnding';
 import { sfx } from './utils/soundEffects';
 import { TopNavbar } from './components/common/TopNavbar';
@@ -111,8 +111,8 @@ export default function App() {
     : computedEvaluation;
 
   return (
-    <div className="min-h-screen bg-amber-50/60 text-slate-800 flex flex-col font-sans">
-      {/* 頂部固定導覽列 */}
+    <div className="min-h-screen text-ink-900 flex flex-col font-sans relative">
+      {/* 頂部固定書脊導覽列 */}
       <TopNavbar
         currentStage={currentStage}
         subStep={currentSubStep}
@@ -129,8 +129,8 @@ export default function App() {
         onResetGame={handleResetGame}
       />
 
-      {/* 主工作台畫布卡片 (Workbench Container) */}
-      <main className="flex-1 max-w-6xl w-full mx-auto p-4 md:p-6 flex flex-col justify-center">
+      {/* 主工作台畫布容器 (French Patisserie Storybook Workbench) */}
+      <main className="flex-1 max-w-6xl w-full mx-auto px-4 py-5 md:px-6 md:py-7 flex flex-col justify-center">
         {currentStage === 'STAGE_1_RECIPE_INTRO' && (
           <RecipeIntroStage
             targetServings={targetServings}
@@ -175,9 +175,13 @@ export default function App() {
         )}
       </main>
 
-      {/* 頁尾版權與法式學院宣告 */}
-      <footer className="py-3 text-center text-xs text-slate-400 border-t border-amber-200/40">
-        法國巴黎藍帶廚藝學院 (Le Cordon Bleu) 烘焙科學模擬遊戲 ‧ 期末專案作品
+      {/* 頁尾法式精裝書腳註 */}
+      <footer className="py-4 text-center text-xs text-ink-500 border-t border-parchment-300/80 bg-parchment-50/50 backdrop-blur-xs">
+        <span className="font-french italic tracking-wide text-caramel-dark mr-1.5">
+          Atelier de Pâtisserie · Paris
+        </span>
+        <span className="opacity-50 mx-1">✦</span>
+        <span>法國巴黎藍帶廚藝學院 (Le Cordon Bleu) 烘焙科學模擬遊戲 ‧ 期末專案作品</span>
       </footer>
 
       {/* 10 人份標準食譜彈窗 */}

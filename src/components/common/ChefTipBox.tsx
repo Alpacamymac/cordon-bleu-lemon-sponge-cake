@@ -1,5 +1,5 @@
 import React from 'react';
-import { Lightbulb, Atom, AlertTriangle } from 'lucide-react';
+import { Feather, Sparkles, AlertTriangle } from 'lucide-react';
 
 interface ChefTipBoxProps {
   tip: string;
@@ -9,43 +9,54 @@ interface ChefTipBoxProps {
 
 export const ChefTipBox: React.FC<ChefTipBoxProps> = ({
   tip,
-  title = '藍帶主廚科學小叮嚀',
+  title = '藍帶主廚科學筆記',
   type = 'info',
 }) => {
-  const getColors = () => {
+  const getStyles = () => {
     switch (type) {
       case 'warning':
         return {
-          bg: 'bg-rose-50 border-rose-300 text-rose-950',
-          badge: 'bg-rose-600 text-white',
-          icon: <AlertTriangle className="w-4 h-4 text-rose-600" />,
+          wrap: 'bg-[#FDF3F0] border-[#E3B4A8] text-[#6E261E]',
+          accent: 'bg-[#B94132]',
+          iconWrap: 'bg-[#F8DFD8] text-[#A8382A] border-[#E3B4A8]',
+          icon: <AlertTriangle className="w-4 h-4" />,
         };
       case 'science':
         return {
-          bg: 'bg-blue-50 border-blue-300 text-blue-950',
-          badge: 'bg-blue-700 text-white',
-          icon: <Atom className="w-4 h-4 text-blue-600 animate-spin-slow" />,
+          wrap: 'bg-[#F3F6FA] border-[#C5D2E3] text-cordon-navy',
+          accent: 'bg-cordon-blue',
+          iconWrap: 'bg-[#E5EDF7] text-cordon-blue border-[#C5D2E3]',
+          icon: <Sparkles className="w-4 h-4" />,
         };
       case 'info':
       default:
         return {
-          bg: 'bg-amber-50/90 border-amber-300 text-amber-950',
-          badge: 'bg-amber-600 text-white',
-          icon: <Lightbulb className="w-4 h-4 text-amber-600" />,
+          wrap: 'bg-parchment-100/90 border-parchment-300 text-ink-900',
+          accent: 'bg-lemon-500',
+          iconWrap: 'bg-lemon-100 text-caramel-dark border-lemon-300',
+          icon: <Feather className="w-4 h-4" />,
         };
     }
   };
 
-  const current = getColors();
+  const current = getStyles();
 
   return (
     <div
-      className={`rounded-xl border p-3.5 shadow-xs transition-all flex items-start gap-3 ${current.bg}`}
+      className={`relative rounded-2xl border px-4 py-3.5 transition-all flex items-start gap-3 overflow-hidden shadow-xs ${current.wrap}`}
     >
-      <div className="shrink-0 mt-0.5">{current.icon}</div>
+      <span className={`absolute left-0 top-0 bottom-0 w-1 ${current.accent}`} />
+      <div
+        className={`shrink-0 w-8 h-8 rounded-full border flex items-center justify-center mt-0.5 ${current.iconWrap}`}
+      >
+        {current.icon}
+      </div>
       <div className="text-xs space-y-1">
-        <div className="font-bold tracking-wide flex items-center gap-1.5">
+        <div className="font-bold font-serif-tc tracking-wide flex items-center gap-2">
           <span>{title}</span>
+          <span className="font-french italic font-normal text-[11px] opacity-65">
+            Note du Chef
+          </span>
         </div>
         <p className="leading-relaxed opacity-90">{tip}</p>
       </div>

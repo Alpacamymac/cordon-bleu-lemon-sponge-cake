@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Scale, ArrowRight, RotateCcw, Check, Sparkles } from 'lucide-react';
+import { ArrowRight, RotateCcw, Sparkles } from 'lucide-react';
 import { FlourType, IngredientId, PlayerWeighingState } from '../../types/game.types';
 import { INGREDIENTS_CONFIG, INGREDIENT_ORDER } from '../../constants/recipeData';
+import { IngredientIllustration } from '../illustrations/IngredientIllustration';
 import { sfx } from '../../utils/soundEffects';
 
 interface WeighingStageProps {
@@ -45,11 +46,12 @@ export const WeighingStage: React.FC<WeighingStageProps> = ({
 
   // 檢查是否所有材料皆已秤重大於 0
   const allWeighed = INGREDIENT_ORDER.every((id) => weighingData[id] > 0);
+  const scaleBounce = Math.min(1.18, 0.9 + (currentVal / Math.max(currentConfig.baseAmount, 1)) * 0.25);
 
   return (
-    <div className="max-w-4xl mx-auto space-y-4 animate-fadeIn py-2">
-      {/* 頂部食材快速切換 Tab 標籤列 */}
-      <div className="bg-white rounded-2xl p-2.5 shadow-sm border border-amber-200/80 flex items-center gap-1.5 overflow-x-auto">
+    <div className="max-w-4xl mx-auto space-y-5 animate-fadeIn py-1">
+      {/* 頂部食材手繪水彩切換書籤列 */}
+      <div className="storybook-card rounded-2xl p-2.5 flex items-center gap-1.5 overflow-x-auto">
         {INGREDIENT_ORDER.map((id) => {
           const item = INGREDIENTS_CONFIG[id];
           const isSelected = currentId === id;
@@ -61,18 +63,24 @@ export const WeighingStage: React.FC<WeighingStageProps> = ({
                 sfx.playBeep(650, 0.04);
                 setCurrentId(id);
               }}
-              className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition-all shrink-0 ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 border ${
                 isSelected
-                  ? 'bg-blue-950 text-amber-300 shadow-md scale-102 ring-2 ring-amber-400/50'
+                  ? 'bg-cordon-navy text-lemon-300 border-lemon-400/60 shadow-sm'
                   : isWeighed
-                  ? 'bg-amber-100/70 text-slate-800 hover:bg-amber-200/80'
-                  : 'bg-slate-50 text-slate-500 hover:bg-slate-100'
+                  ? 'bg-parchment-200/80 text-cordon-navy border-parchment-300 hover:border-lemon-500/60'
+                  : 'bg-parchment-50 text-ink-500 border-transparent hover:bg-parchment-100'
               }`}
             >
-              <span>{item.icon}</span>
+              <div
+                className={`w-6 h-6 rounded-lg flex items-center justify-center p-0.5 shrink-0 ${
+                  isSelected ? 'bg-parchment-50' : 'bg-parchment-100/70'
+                }`}
+              >
+                <IngredientIllustration id={id} className="w-5 h-5" />
+              </div>
               <span>{item.name}</span>
               {isWeighed && (
-                <span className="w-4 h-4 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10px]">
+                <span className="w-4 h-4 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px]">
                   ✓
                 </span>
               )}
@@ -81,34 +89,37 @@ export const WeighingStage: React.FC<WeighingStageProps> = ({
         })}
       </div>
 
-      {/* 主工作台：電子秤與測量操作區 */}
-      <div className="bg-white rounded-3xl p-6 md:p-8 shadow-xl border border-amber-200/80 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-        {/* 左側：電子秤實體動態卡片 (佔 5 欄) */}
-        <div className="md:col-span-5 flex flex-col items-center justify-center p-6 bg-gradient-to-b from-slate-100 to-slate-200 rounded-3xl border-2 border-slate-300 shadow-inner relative">
-          {/* 原料圖示與名稱標籤 */}
-          <div className="text-center mb-3">
-            <div className="text-4xl mb-1 filter drop-shadow-sm">{currentConfig.icon}</div>
-            <div className="text-base font-bold text-slate-800">{currentConfig.name}</div>
-            <div className="text-xs text-slate-500">{currentConfig.nameEn}</div>
+      {/* 主工作台：法式復古精準磅秤與操作區 */}
+      <div className="storybook-card rounded-3xl p-6 md:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+        {/* 左側：法式復古黃銅象牙電子秤 (佔 5 欄) */}
+        <div className="md:col-span-5 flex flex-col items-center justify-center p-5 watercolor-frame rounded-3xl relative">
+          <div className="text-[10px] font-french italic tracking-widest text-caramel uppercase mb-2">
+            Balance de Précision · {targetServings} Portion{targetServings > 1 ? 's' : ''}
           </div>
 
-          {/* 秤盤 Platter */}
-          <div className="w-48 h-12 rounded-full bg-gradient-to-r from-slate-300 via-slate-100 to-slate-300 border-2 border-slate-400 shadow-md flex items-center justify-center relative mb-4">
-            <div className="text-xs font-bold text-slate-500 tracking-wider uppercase">
-              PRECISION SCALE
+          {/* 秤盤上的食材水彩插圖（隨重量溫柔縮放） */}
+          <div className="relative flex flex-col items-center justify-end h-32 w-full mb-1">
+            <div
+              className="transition-transform duration-200 ease-out"
+              style={{ transform: `scale(${currentVal > 0 ? scaleBounce : 0.88})` }}
+            >
+              <IngredientIllustration id={currentId} className="w-28 h-28" />
             </div>
-            {/* 秤盤上的物品堆疊陰影 */}
-            {currentVal > 0 && (
-              <div
-                className="absolute -top-4 w-16 h-8 rounded-full bg-amber-400/80 blur-xs transition-transform"
-                style={{ transform: `scale(${Math.min(1.8, 0.8 + currentVal / 100)})` }}
-              />
-            )}
           </div>
 
-          {/* 數位 LCD 顯示螢幕 */}
-          <div className="w-full bg-slate-900 rounded-2xl p-4 border-4 border-slate-700 shadow-2xl flex flex-col items-center justify-center">
-            <div className="w-full flex justify-between text-[10px] font-mono text-emerald-400/70 mb-1">
+          {/* 黃銅烤盤托盤 */}
+          <div className="w-48 h-4 rounded-full bg-gradient-to-r from-[#B88B3B] via-[#F2D98D] to-[#A6782B] border border-[#8A611C] shadow-md mb-1" />
+          <div className="w-16 h-2.5 bg-gradient-to-b from-[#9E7428] to-[#745218] rounded-b-md mb-3" />
+
+          {/* 原料名牌 */}
+          <div className="text-center mb-3">
+            <div className="text-base font-bold font-serif-tc text-cordon-navy">{currentConfig.name}</div>
+            <div className="text-xs font-french italic text-ink-500">{currentConfig.nameEn}</div>
+          </div>
+
+          {/* 藍帶普魯士藍 LCD 精準顯示面板 */}
+          <div className="w-full bg-cordon-navy rounded-2xl p-4 border-2 border-lemon-400/50 shadow-inner flex flex-col items-center justify-center">
+            <div className="w-full flex justify-between text-[10px] font-mono text-lemon-300/75 mb-1">
               <span>LE CORDON BLEU LAB</span>
               <span>{isTareFlashing ? 'TARE...' : 'STABLE'}</span>
             </div>
@@ -116,27 +127,27 @@ export const WeighingStage: React.FC<WeighingStageProps> = ({
               <span
                 className={`text-4xl md:text-5xl font-mono font-black tracking-wider transition-colors ${
                   isTareFlashing
-                    ? 'text-amber-300 animate-pulse'
+                    ? 'text-lemon-200 animate-pulse'
                     : currentVal > 0
-                    ? 'text-emerald-400'
+                    ? 'text-lemon-300'
                     : 'text-slate-500'
                 }`}
               >
                 {currentVal.toFixed(1)}
               </span>
-              <span className="text-lg font-mono text-emerald-400 font-bold">
+              <span className="text-lg font-mono text-lemon-400 font-bold">
                 {currentConfig.unit}
               </span>
             </div>
           </div>
 
-          {/* 歸零按鈕 Tare */}
-          <div className="mt-4 flex gap-2 w-full">
+          {/* 歸零與清空按鈕 */}
+          <div className="mt-3.5 flex gap-2 w-full">
             <button
               onClick={handleTare}
-              className="flex-1 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 active:scale-95 text-slate-200 text-xs font-bold transition-all shadow flex items-center justify-center gap-1.5"
+              className="flex-1 py-2 rounded-full bg-cordon-dark hover:bg-cordon-navy active:scale-95 text-parchment-50 text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-1.5 border border-lemon-400/30"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
+              <RotateCcw className="w-3.5 h-3.5 text-lemon-300" />
               <span>歸零 (TARE)</span>
             </button>
             <button
@@ -144,7 +155,7 @@ export const WeighingStage: React.FC<WeighingStageProps> = ({
                 sfx.playBeep(300, 0.05);
                 onUpdateWeight(currentId, 0);
               }}
-              className="px-3 py-2 rounded-xl bg-rose-900/40 hover:bg-rose-900/60 active:scale-95 text-rose-300 text-xs font-bold transition-all border border-rose-800/40"
+              className="px-3.5 py-2 rounded-full bg-[#FDF3F0] hover:bg-[#F8DFD8] active:scale-95 text-[#A8382A] text-xs font-bold transition-all border border-[#E3B4A8]"
             >
               清空
             </button>
@@ -153,21 +164,23 @@ export const WeighingStage: React.FC<WeighingStageProps> = ({
 
         {/* 右側：精準控制操作盤 (佔 7 欄) */}
         <div className="md:col-span-7 space-y-5">
-          {/* 材料描述 */}
-          <div className="bg-amber-50/80 rounded-2xl p-3.5 border border-amber-200/80">
-            <div className="text-xs font-bold text-amber-950 flex items-center gap-1.5 mb-1">
-              <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-              <span>食材角色解析</span>
+          {/* 材料角色解析筆記 */}
+          <div className="bg-parchment-100/90 rounded-2xl p-4 border border-parchment-300">
+            <div className="text-xs font-bold font-serif-tc text-cordon-navy flex items-center gap-1.5 mb-1">
+              <Sparkles className="w-3.5 h-3.5 text-lemon-500" />
+              <span>食材烘焙角色</span>
             </div>
-            <p className="text-xs text-slate-600 leading-relaxed">{currentConfig.description}</p>
+            <p className="text-xs text-ink-700 leading-relaxed">{currentConfig.description}</p>
           </div>
 
           {/* 麵粉筋度特殊選擇 (若當前為麵粉) */}
           {currentId === 'flour' && (
-            <div className="bg-blue-50/90 rounded-2xl p-4 border border-blue-200 space-y-2">
+            <div className="bg-[#F3F6FA] rounded-2xl p-4 border border-[#C5D2E3] space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-blue-950">麵粉筋度選擇 (Flour Type)</span>
-                <span className="text-[11px] text-blue-700 font-medium">
+                <span className="text-xs font-bold font-serif-tc text-cordon-navy">
+                  麵粉筋度選擇 (Flour Type)
+                </span>
+                <span className="text-[11px] text-cordon-blue font-semibold">
                   {weighingData.flourType === 'low'
                     ? '已選：低筋麵粉（推薦）'
                     : weighingData.flourType === 'medium'
@@ -189,10 +202,10 @@ export const WeighingStage: React.FC<WeighingStageProps> = ({
                       sfx.playBeep(550, 0.05);
                       onUpdateFlourType(f.type);
                     }}
-                    className={`p-2 rounded-xl text-left border transition-all ${
+                    className={`p-2.5 rounded-xl text-left border transition-all ${
                       weighingData.flourType === f.type
-                        ? 'bg-blue-900 text-white border-blue-950 shadow-md scale-102'
-                        : 'bg-white text-slate-700 border-blue-200 hover:bg-blue-100/50'
+                        ? 'bg-cordon-navy text-lemon-200 border-cordon-navy shadow-sm'
+                        : 'bg-parchment-50 text-ink-700 border-[#C5D2E3] hover:bg-white'
                     }`}
                   >
                     <div className="text-xs font-bold">{f.label}</div>
@@ -205,9 +218,11 @@ export const WeighingStage: React.FC<WeighingStageProps> = ({
 
           {/* 連續滑桿調節 */}
           <div className="space-y-2">
-            <div className="flex justify-between items-center text-xs font-bold text-slate-700">
-              <span>快速滑桿調節 (Slider)</span>
-              <span className="font-mono text-amber-700 text-sm">{currentVal.toFixed(1)} {currentConfig.unit}</span>
+            <div className="flex justify-between items-center text-xs font-bold text-cordon-navy">
+              <span>快速滑桿調節</span>
+              <span className="font-mono text-caramel-dark text-sm">
+                {currentVal.toFixed(1)} {currentConfig.unit}
+              </span>
             </div>
             <input
               type="range"
@@ -216,36 +231,36 @@ export const WeighingStage: React.FC<WeighingStageProps> = ({
               step={currentConfig.step}
               value={currentVal}
               onChange={(e) => handleSetExact(parseFloat(e.target.value) || 0)}
-              className="w-full h-3 bg-amber-100 rounded-lg appearance-none cursor-pointer accent-amber-600"
+              className="w-full patisserie-slider"
             />
           </div>
 
-          {/* 微調按鈕群組 (+0.1, +1, +10) */}
+          {/* 微調按鈕群組 (-1, +0.1, +1, +10) */}
           <div className="space-y-2">
-            <span className="text-xs font-bold text-slate-700">精準微調加減按鈕</span>
+            <span className="text-xs font-bold text-cordon-navy">精準微調砝碼按鈕</span>
             <div className="grid grid-cols-4 gap-2">
               <button
                 onClick={() => handleAdd(-1)}
                 disabled={currentVal <= 0}
-                className="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-800 text-xs font-bold transition-all disabled:opacity-40"
+                className="py-2.5 rounded-xl bg-parchment-100 hover:bg-parchment-200 active:scale-95 text-ink-700 border border-parchment-300 text-xs font-bold transition-all disabled:opacity-40"
               >
                 -1 {currentConfig.unit}
               </button>
               <button
                 onClick={() => handleAdd(0.1)}
-                className="py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 active:scale-95 text-amber-900 text-xs font-bold transition-all"
+                className="py-2.5 rounded-xl bg-lemon-100/80 hover:bg-lemon-200 active:scale-95 text-cordon-navy border border-lemon-300/80 text-xs font-bold transition-all"
               >
                 +0.1 {currentConfig.unit}
               </button>
               <button
                 onClick={() => handleAdd(1)}
-                className="py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 active:scale-95 text-amber-900 text-xs font-bold transition-all"
+                className="py-2.5 rounded-xl bg-lemon-100 hover:bg-lemon-200 active:scale-95 text-cordon-navy border border-lemon-400/70 text-xs font-bold transition-all"
               >
                 +1 {currentConfig.unit}
               </button>
               <button
                 onClick={() => handleAdd(10)}
-                className="py-2.5 rounded-xl bg-amber-200 hover:bg-amber-300 active:scale-95 text-amber-950 text-xs font-bold transition-all shadow-xs"
+                className="py-2.5 rounded-xl bg-lemon-300/90 hover:bg-lemon-400 active:scale-95 text-cordon-navy border border-lemon-500/70 text-xs font-extrabold transition-all shadow-xs"
               >
                 +10 {currentConfig.unit}
               </button>
@@ -259,7 +274,7 @@ export const WeighingStage: React.FC<WeighingStageProps> = ({
                 sfx.playSuccess();
                 onCompleteWeighing();
               }}
-              className="w-full sm:w-auto px-7 py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-amber-500/25 transition-all transform active:scale-95"
+              className="w-full sm:w-auto px-7 py-3 rounded-full btn-patisserie-gold font-extrabold text-sm flex items-center justify-center gap-2"
             >
               <span>{allWeighed ? '原料秤重完畢，進入攪拌烘烤' : '跳過未秤原料，直接開始製作'}</span>
               <ArrowRight className="w-4 h-4" />

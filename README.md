@@ -4,6 +4,10 @@
 
 🔗 **線上遊玩連結 (GitHub Pages)**：[點此立即進入烘焙工坊](https://alpacamymac.github.io/cordon-bleu-lemon-sponge-cake/)
 
+🎞️ **期末專題網頁簡報 (GitHub Pages)**：[點此線上瀏覽簡報](https://alpacamymac.github.io/cordon-bleu-lemon-sponge-cake/slides/)
+
+🎬 **YouTube 專案展示影片**：[影片 ①](https://youtu.be/FvC0-wbeE0o?si=dKunDQHFtijvCsDI) ｜ [影片 ②](https://youtu.be/hpF5Udsle-w?si=_ZbQ7ysSxxeSU2Ey)
+
 ---
 
 ## 專案亮點與核心特色

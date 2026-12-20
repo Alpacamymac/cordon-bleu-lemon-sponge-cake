@@ -5,24 +5,153 @@
 @layer base {
   body {
     font-family: 'Nunito', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #f9f4e8;
+    background-image:
+      radial-gradient(circle at 12% 14%, rgba(233, 196, 76, 0.16) 0%, transparent 42%),
+      radial-gradient(circle at 88% 82%, rgba(166, 90, 46, 0.10) 0%, transparent 44%),
+      radial-gradient(circle at 84% 12%, rgba(29, 53, 87, 0.06) 0%, transparent 36%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23paper)' opacity='0.045'/%3E%3C/svg%3E");
+    background-attachment: fixed;
+    color: #1d2432;
   }
+
   h1, h2, h3, .font-serif-tc {
     font-family: 'Noto Serif TC', Georgia, Cambria, serif;
   }
+
+  .font-french {
+    font-family: 'Cormorant Garamond', 'Noto Serif TC', Georgia, serif;
+  }
+}
+
+@layer components {
+  /* 法式精裝食譜書頁卡片：暖象牙紙色 + 細緻燙金內框 + 柔和紙頁陰影 */
+  .storybook-card {
+    position: relative;
+    background-color: #fffdf7;
+    background-image: linear-gradient(180deg, rgba(255, 253, 247, 0.96) 0%, rgba(250, 245, 232, 0.92) 100%);
+    border: 1px solid #dccaa4;
+    box-shadow:
+      0 14px 36px -14px rgba(20, 33, 61, 0.14),
+      0 2px 6px -1px rgba(124, 63, 30, 0.08),
+      inset 0 0 0 4px #fffdf7,
+      inset 0 0 0 5px rgba(212, 165, 55, 0.32);
+  }
+
+  /* 水彩插畫裱框（博物館/精裝繪本畫框感） */
+  .watercolor-frame {
+    position: relative;
+    background: radial-gradient(circle at 50% 45%, #ffffff 0%, #fffdf7 72%, #f5ecda 100%);
+    border: 1px solid #d7c39a;
+    box-shadow:
+      0 10px 26px -12px rgba(20, 33, 61, 0.18),
+      inset 0 0 0 5px #fffdf7,
+      inset 0 0 0 6px rgba(196, 154, 58, 0.35);
+  }
+
+  /* 水彩圖片自然融入紙面，去除純白外框邊界感 */
+  .watercolor-art {
+    mix-blend-mode: multiply;
+    filter: contrast(1.03) saturate(1.04);
+  }
+
+  /* 藍帶法式蠟封 / 燙金徽章 */
+  .wax-seal {
+    background: radial-gradient(circle at 32% 28%, #264673 0%, #14213d 72%, #0d1629 100%);
+    border: 1.5px solid rgba(233, 196, 76, 0.65);
+    box-shadow:
+      0 4px 12px rgba(20, 33, 61, 0.28),
+      inset 0 1px 2px rgba(255, 255, 255, 0.22);
+  }
+
+  /* 溫潤暖金主按鈕 */
+  .btn-patisserie-gold {
+    background: linear-gradient(135deg, #e9c44c 0%, #d49b27 100%);
+    color: #14213d;
+    border: 1px solid #b88218;
+    box-shadow:
+      0 8px 20px -6px rgba(184, 130, 24, 0.45),
+      inset 0 1px 0 rgba(255, 250, 224, 0.65);
+    transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn-patisserie-gold:hover:not(:disabled) {
+    background: linear-gradient(135deg, #f1cf5e 0%, #dda52f 100%);
+    transform: translateY(-1px);
+    box-shadow:
+      0 12px 24px -8px rgba(184, 130, 24, 0.55),
+      inset 0 1px 0 rgba(255, 250, 224, 0.8);
+  }
+  .btn-patisserie-gold:active:not(:disabled) {
+    transform: translateY(0) scale(0.98);
+  }
+
+  /* 藍帶普魯士藍次按鈕 */
+  .btn-patisserie-navy {
+    background: linear-gradient(135deg, #1d3557 0%, #14213d 100%);
+    color: #f6e39c;
+    border: 1px solid rgba(233, 196, 76, 0.45);
+    box-shadow: 0 8px 20px -6px rgba(20, 33, 61, 0.35);
+    transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn-patisserie-navy:hover:not(:disabled) {
+    background: linear-gradient(135deg, #264673 0%, #192b4f 100%);
+    transform: translateY(-1px);
+  }
+  .btn-patisserie-navy:active:not(:disabled) {
+    transform: translateY(0) scale(0.98);
+  }
+}
+
+/* 自訂法式黃銅質感滑桿 */
+input[type='range'].patisserie-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 10px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #efe3c6 0%, #e5cf9b 100%);
+  border: 1px solid #d5bc88;
+  outline: none;
+}
+
+input[type='range'].patisserie-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 30%, #fef0b8 0%, #d49b27 65%, #9a6910 100%);
+  border: 2px solid #fffdf7;
+  box-shadow: 0 2px 8px rgba(20, 33, 61, 0.28);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type='range'].patisserie-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type='range'].patisserie-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 30%, #fef0b8 0%, #d49b27 65%, #9a6910 100%);
+  border: 2px solid #fffdf7;
+  box-shadow: 0 2px 8px rgba(20, 33, 61, 0.28);
+  cursor: pointer;
 }
 
 /* Custom subtle scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: rgba(254, 243, 199, 0.5);
+  background: rgba(242, 232, 210, 0.55);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(202, 138, 4, 0.3);
+  background: rgba(184, 130, 24, 0.35);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(202, 138, 4, 0.6);
+  background: rgba(184, 130, 24, 0.6);
 }

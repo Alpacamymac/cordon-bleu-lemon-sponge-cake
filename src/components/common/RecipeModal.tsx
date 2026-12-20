@@ -1,6 +1,12 @@
 import React from 'react';
-import { X, Award, Sparkles } from 'lucide-react';
-import { FOUR_CHEF_SECRETS, INGREDIENTS_CONFIG, INGREDIENT_ORDER, STANDARD_RECIPE_SERVINGS } from '../../constants/recipeData';
+import { X, Award, Sparkles, BookOpen } from 'lucide-react';
+import {
+  FOUR_CHEF_SECRETS,
+  INGREDIENTS_CONFIG,
+  INGREDIENT_ORDER,
+  STANDARD_RECIPE_SERVINGS,
+} from '../../constants/recipeData';
+import { IngredientIllustration } from '../illustrations/IngredientIllustration';
 import { sfx } from '../../utils/soundEffects';
 
 interface RecipeModalProps {
@@ -12,19 +18,20 @@ export const RecipeModal: React.FC<RecipeModalProps> = ({ isOpen, onClose }) => 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fadeIn">
-      <div className="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl border-4 border-amber-200 overflow-hidden max-h-[90vh] flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-cordon-navy/75 backdrop-blur-sm animate-fadeIn">
+      <div className="relative w-full max-w-2xl storybook-card rounded-3xl overflow-hidden max-h-[90vh] flex flex-col">
         {/* Modal Header */}
-        <div className="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white px-6 py-4 flex items-center justify-between border-b border-amber-300/30">
+        <div className="bg-gradient-to-r from-cordon-navy via-cordon-dark to-cordon-navy text-parchment-50 px-6 py-4 flex items-center justify-between border-b border-lemon-400/35">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center font-bold text-xl shadow">
-              👨‍🍳
+            <div className="w-10 h-10 rounded-full wax-seal flex items-center justify-center text-lemon-300 shrink-0">
+              <BookOpen className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-xs uppercase text-amber-300 font-semibold tracking-wider flex items-center gap-1">
-                <Award className="w-3.5 h-3.5" /> 法式藍帶經典食譜手冊
+              <div className="text-[11px] font-french italic text-lemon-300 tracking-wider flex items-center gap-1.5">
+                <Award className="w-3.5 h-3.5" />
+                <span>Le Cordon Bleu · Carnet de Recettes</span>
               </div>
-              <h2 className="text-lg font-bold font-serif-tc text-white">
+              <h2 className="text-lg font-bold font-serif-tc text-parchment-50">
                 藍帶檸檬海綿蛋糕（{STANDARD_RECIPE_SERVINGS} 人份標準配方）
               </h2>
             </div>
@@ -34,19 +41,22 @@ export const RecipeModal: React.FC<RecipeModalProps> = ({ isOpen, onClose }) => 
               sfx.playBeep(450, 0.05);
               onClose();
             }}
-            className="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition-colors"
+            className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-parchment-100 flex items-center justify-center transition-colors border border-white/15"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Modal Body */}
-        <div className="p-6 overflow-y-auto space-y-6 bg-amber-50/30 text-slate-800">
+        <div className="p-6 overflow-y-auto space-y-6 text-ink-900">
           {/* 原版食材清單卡片 */}
           <div>
-            <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider mb-3 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-amber-500"></span>
-              標準 10 人份原料基準清單 (Standard Ingredients for 10)
+            <h3 className="text-xs font-bold text-cordon-navy tracking-wider mb-3 flex items-center gap-2">
+              <span className="text-lemon-500">✦</span>
+              <span>標準 10 人份原料基準清單</span>
+              <span className="font-french italic font-normal text-ink-500">
+                Standard Ingredients for 10
+              </span>
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {INGREDIENT_ORDER.map((id) => {
@@ -54,20 +64,22 @@ export const RecipeModal: React.FC<RecipeModalProps> = ({ isOpen, onClose }) => 
                 return (
                   <div
                     key={id}
-                    className="flex items-center justify-between p-3 rounded-xl bg-white border border-amber-200/80 shadow-xs hover:border-amber-400 transition-colors"
+                    className="flex items-center justify-between p-2.5 rounded-2xl bg-parchment-50 border border-parchment-300 hover:border-lemon-500/70 transition-colors shadow-xs"
                   >
                     <div className="flex items-center gap-2.5">
-                      <span className="text-2xl">{item.icon}</span>
+                      <div className="w-11 h-11 rounded-xl bg-parchment-100/80 border border-parchment-200 flex items-center justify-center p-1 shrink-0">
+                        <IngredientIllustration id={id} className="w-9 h-9" />
+                      </div>
                       <div>
-                        <div className="font-bold text-sm text-slate-800">{item.name}</div>
-                        <div className="text-[11px] text-slate-400">{item.nameEn}</div>
+                        <div className="font-bold text-sm text-ink-900 font-serif-tc">{item.name}</div>
+                        <div className="text-[11px] font-french italic text-ink-500">{item.nameEn}</div>
                       </div>
                     </div>
-                    <div className="text-right">
-                      <span className="text-base font-extrabold text-amber-700 font-mono">
+                    <div className="text-right pr-1">
+                      <span className="text-base font-extrabold text-caramel-dark font-mono">
                         {item.baseAmount}
                       </span>
-                      <span className="text-xs text-slate-500 ml-0.5">{item.unit}</span>
+                      <span className="text-xs text-ink-500 ml-0.5">{item.unit}</span>
                     </div>
                   </div>
                 );
@@ -76,17 +88,17 @@ export const RecipeModal: React.FC<RecipeModalProps> = ({ isOpen, onClose }) => 
           </div>
 
           {/* 藍帶主廚 4 大完美秘訣 */}
-          <div className="bg-amber-100/70 border border-amber-300 rounded-xl p-4">
-            <h4 className="text-sm font-bold text-amber-900 flex items-center gap-1.5 mb-2.5">
-              <Sparkles className="w-4 h-4 text-amber-600" />
+          <div className="bg-parchment-100/90 border border-parchment-300 rounded-2xl p-4 relative">
+            <h4 className="text-sm font-bold font-serif-tc text-cordon-navy flex items-center gap-1.5 mb-2.5">
+              <Sparkles className="w-4 h-4 text-lemon-500" />
               藍帶烘焙科學：四大完美海綿蛋糕秘訣
             </h4>
-            <div className="space-y-2 text-xs text-amber-950 leading-relaxed">
+            <div className="space-y-2 text-xs text-ink-700 leading-relaxed">
               {FOUR_CHEF_SECRETS.map((secret, i) => (
                 <div key={i} className="flex gap-2">
-                  <span className="font-bold text-amber-700 shrink-0">{i + 1}.</span>
+                  <span className="font-serif-tc font-bold text-caramel shrink-0">0{i + 1}.</span>
                   <div>
-                    <span className="font-bold text-slate-900">{secret.title}：</span>
+                    <span className="font-bold text-cordon-navy">{secret.title}：</span>
                     <span>{secret.desc}</span>
                   </div>
                 </div>
@@ -96,15 +108,15 @@ export const RecipeModal: React.FC<RecipeModalProps> = ({ isOpen, onClose }) => 
         </div>
 
         {/* Modal Footer */}
-        <div className="px-6 py-3 bg-slate-100 border-t border-slate-200 flex justify-end">
+        <div className="px-6 py-3.5 bg-parchment-100/80 border-t border-parchment-300 flex justify-end">
           <button
             onClick={() => {
               sfx.playBeep(450, 0.05);
               onClose();
             }}
-            className="px-5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-medium text-sm transition-all shadow-sm active:scale-95"
+            className="px-6 py-2 rounded-full btn-patisserie-navy font-semibold text-xs tracking-wide"
           >
-            我記住了，關閉手冊
+            我記住了，合上手冊
           </button>
         </div>
       </div>
